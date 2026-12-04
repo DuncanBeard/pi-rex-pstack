@@ -238,9 +238,8 @@ Before Wave 2 removed the `poteto` role, a thin adapter was planned to declare
 `skills: poteto-mode`. A characterization with the real Pi 1.0.3 CLI and the
 host's child extension found that the host delivers a role skill as its own
 startup prompt and an `auto-exit` child can shut down before the task's reply
-arrives (`docs/evidence/wave2-runtime/child-skill-startup-3x.log`). With no
-pstack role there is no pstack startup gate, and that test was retired. The
-finding remains a host/Pi observation for any role pack that declares skills.
+arrives. With no pstack role there is no pstack startup gate, and that test
+was retired. The finding remains a host/Pi observation for any role pack that declares skills.
 
 ## Not covered by this package's tests
 
