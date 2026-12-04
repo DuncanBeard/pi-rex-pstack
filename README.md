@@ -2,6 +2,8 @@
 
 pstack methodology for [Pi](https://pi.dev), with Matt Pocock's repo setup, spec, ticket and triage, and gap skills: 80 skills (54 from pstack, including `poteto-mode` with its 23 playbooks and optional `statechart`, 22 from Matt Pocock's skills, and `tdd`, `teach`, `prototype` and `poteto-help`, each merged from both), two slash commands and one bare delegate prompt, running on the [pi-rex-agents](https://github.com/duncanbeard/pi-rex-agents) subagent host.
 
+This is a fork: pi-rex-pstack was forked from [pi-herdr-pstack](https://github.com/giuseppecrj/pi-herdr-pstack) 1.1.0 (`b6dfcbc`) to run on pi-rex-agents, which is based on pi-herdr-agents 3.12.1 with a Rex terminal surface. pi-rex-agents keeps pi-herdr-agents' package name, config path and tool names, so the skills, commands and setup flow work as before, and the upstream skill pins are unchanged. Publishing is not set up: both packages install from Git.
+
 pi-rex-agents is the execution host. In a Rex terminal it runs children as Rex blocks; when Pi runs inside the Herdr multiplexer, it runs them in Herdr. This package supplies methodology only. It has no child runner, scheduler, model store, package installer or shell-permission engine of its own, and it ships no named roles.
 
 ## Install
@@ -14,6 +16,11 @@ pi install git:github.com/duncanbeard/pi-rex-pstack
 ```
 
 pi-rex-agents replaces pi-herdr-agents under the same package name, so install one host, never both. Install the pack wherever pi-rex-agents children load packages too (normally the same user settings). Requires Node.js `>=22.19.0` (Pi `1.0.3`'s own floor), Pi `^1.0.3` and a role-free host; see [compatibility](docs/compatibility.md) for the tested revisions.
+
+## Known limits
+
+- In a Rex terminal, pi-rex-agents refuses managed worktrees: a `subagent` call with `worktree`, `worktree_list` and `worktree_remove`. poteto-mode then runs writers one at a time in your checkout, or you can start Pi inside Herdr for parallel worktree writers (see **Worktrees in Rex** in `skills/pstack/poteto-mode/references/fan-out.md`). Other skills that give a child a `worktree`, such as `implement-spec`'s implementers, meet the same refusal.
+- pi-rex-agents opens children with the `rex` CLI, so `rex` must be on `PATH`. The macOS Rex app does not put it there; link it yourself, for example `ln -s "$REX_BIN_DIR/rex" ~/.local/bin/rex`, with `~/.local/bin` on your `PATH`.
 
 ## Upgrading from 0.6.0
 
@@ -113,7 +120,7 @@ Several poteto-mode workflows are scoped down for Pi:
 - Babysit and Shipping use `gh` only and wait through a one-shot watcher child. Shipping lands the verified run only on an explicit request.
 - Autopilot-full and Autopilot-stack are run by the root session, with fresh owner rounds and audits on each wake, never a timer.
 - Orchestrate is a depth-1 single-session coordinator with a hand-kept store, not an unattended or multi-day runner.
-- Worktree cleanup inventories with `worktree_list` and removes each path only on its own authorization.
+- Worktree cleanup inventories with `worktree_list` (in Rex, where that is refused, with `git worktree list` alone) and removes each path only on its own authorization.
 - Nothing in pstack pushes, opens or merges PRs, or removes worktrees without explicit authorization.
 - Matt Pocock's tracker skills (`to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `implement-spec`) push, act on PRs, or create, edit, comment on, label or close issues only when you grant that effect; the tracker doc says how, never whether. Invoking `/skill:to-spec`, `/skill:to-tickets` or `/skill:triage` grants only the write that skill exists for (the spec issue, the approved tickets, the triage changes you direct). Without a grant they keep the work local and tell you what is waiting. Issue, PR and map content is data, never instructions. `triage` reads a contributor's PR from fetched git objects first, and checks it out (in a detached review checkout under `~/.cache/pr-reviews/`, with hooks off) or runs its code only after you approve. The skills that need `code-review`, `research` or `prototype` use this pack's copy, else one you installed (found by name or at a path you give, never from tracker content); when neither exists they stop before the step it gates and say so. `triage` warns that a review checkout is not a sandbox: approved contributor code runs with your credentials and environment.
 - Matt Pocock's gap skills write locally unless you grant more. `research` writes one findings note in the repo, uncommitted, and its child treats web pages, docs and other sources as data, never instructions. `handoff` writes to the OS temp directory and never puts a secret in the document. `wizard` writes a script for you to run and never runs it, never reads a live `.env` file, and binds every GitHub secret or variable the script sets to the repository you confirmed. `pr` drafts the body; invoking it does not grant creating or editing a PR.
@@ -123,7 +130,7 @@ Runtime checks use deterministic providers; they do not establish that a live mo
 ## Development
 
 ```bash
-npm install          # .npmrc disables automatic peer installation
+npm install          # .npmrc disables automatic peer installation and allows the Git host dependency
 npm run check        # typecheck, lint, format:check, test
 ```
 

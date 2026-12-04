@@ -1,5 +1,18 @@
 # Provenance
 
+## Fork point
+
+This package was forked from pi-herdr-pstack 1.1.0 (`b6dfcbc`) to run on
+pi-rex-agents `311e5fa`. The upstream pins are unchanged: cursor/plugins
+`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, mattpocock/skills
+`5863806dd4e15c63174bee4e7515a4256792ecfa` and pi-mimir `f07dd981` (frozen,
+ADR-0004). The fork renames the pack and its host in shipped text, moves
+`triage`'s review checkout to `~/.cache/pr-reviews/<repo>/pr-<number>-review`
+and states Rex's managed-worktree refusal in poteto-mode's fan-out reference.
+Each skill file it changed has a new SHA-256 in its provenance fixture and a
+clause in its explanation that says what changed. The sections below record
+this package's history before the fork.
+
 ## Upstream scope
 
 The weekly sync is run from `docs/agents/upstream-sync.md`; `npm run upstream:drift` reports how far each upstream moved past its pin. It covers cursor/plugins and mattpocock/skills; pi-mimir stays frozen at `f07dd981` as historical provenance and is not synced (ADR-0004).

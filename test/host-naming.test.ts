@@ -13,6 +13,12 @@ const HISTORY_FILES = ["CHANGELOG.md"];
 const ALLOWED: Allowed[] = [
 	{
 		file: "*",
+		pattern:
+			/[Ff]orked from (?:\[pi-herdr-pstack\]\(https:\/\/github\.com\/giuseppecrj\/pi-herdr-pstack\)|pi-herdr-pstack) 1\.1\.0 \(`b6dfcbc`\)/,
+		reason: "rule 1: the fork point is history",
+	},
+	{
+		file: "*",
 		pattern: /herdr-agents\/config\.json/,
 		reason: "rule 3: the config path pi-rex-agents keeps",
 	},

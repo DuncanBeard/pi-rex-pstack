@@ -1,32 +1,44 @@
 # Compatibility
 
-Status: pi-rex-pstack `1.1.0`, on pi-rex-agents: pstack's skills, Matt Pocock's skills and the skills merged from both, with poteto-mode's playbooks (the README lists them).
+Status: pi-rex-pstack `1.1.0`, on pi-rex-agents `311e5fa` (based on pi-herdr-agents 3.12.1): pstack's skills, Matt Pocock's skills and the skills merged from both, with poteto-mode's playbooks (the README lists them).
 
 ## Host baseline
 
-The compatibility baseline is the published **pi-herdr-agents `3.10.0`**
-(`cbe538e637bbf8d3ee36d70aad182da33a044d9b`): the release that ships
-per-category thinking (`models.tasksThinking`) and the approval dialog in its
-task-model writer, both of which `/setup-pstack` relies on. The package
-declares `"pi-herdr-agents": ">=3.10.0"`, `"@earendil-works/pi-ai": "^1.0.3"`
-and `"@earendil-works/pi-coding-agent": "^1.0.3"`. The tests run against
+The compatibility baseline is pi-rex-agents
+`311e5fa982597f4b2ecb54e33c165c4755715fb9`, which adds a Rex terminal
+surface and is based on pi-herdr-agents 3.12.1.
+pi-rex-agents keeps pi-herdr-agents' package name, config path, tool names
+and role discovery event, so the package still declares
+`"pi-herdr-agents": ">=3.10.0"` (3.10.0 is the release that ships
+per-category thinking, `models.tasksThinking`, and the approval dialog in its
+task-model writer, both of which `/setup-pstack` relies on),
+`"@earendil-works/pi-ai": "^1.0.3"` and
+`"@earendil-works/pi-coding-agent": "^1.0.3"`. The tests run against
 pi-rex-agents `311e5fa`, pinned by commit as the `pi-herdr-agents`
-devDependency, unless `PI_REX_AGENTS_HOST` selects another checkout. An older host leaves
-`/setup-pstack` refusing to start; poteto-mode and the other skills do not
-depend on the newer host.
+devDependency, unless `PI_REX_AGENTS_HOST` selects another checkout. On a
+host older than pi-herdr-agents 3.10.0, `/setup-pstack` refuses to start;
+poteto-mode and the other skills do not depend on the newer host.
+
+In a Rex terminal, pi-rex-agents runs children as Rex blocks;
+when Pi runs inside the Herdr multiplexer, it runs them in Herdr.
+In Rex it refuses managed worktrees (`worktree` launches, `worktree_list` and
+`worktree_remove`), and it needs the `rex` CLI on `PATH`.
+`skills/pstack/poteto-mode/references/fan-out.md` (**Worktrees in Rex**) says
+what writers do instead.
 
 | Component | Tested revision |
 | --- | --- |
 | pi-rex-agents | `311e5fa982597f4b2ecb54e33c165c4755715fb9` from Git (based on pi-herdr-agents 3.12.1) |
-| pi-herdr-roles (coexistence) | `0.1.0` from npm (`fc3383daaa839228cc9f703c2d99728684acfe07`) |
+| pi-herdr-roles (coexistence) | not run on pi-rex-agents; `0.1.0` from npm (`fc3383daaa839228cc9f703c2d99728684acfe07`) was last tested on pi-herdr-agents 3.10.0 |
 | Pi SDK and CLI | `1.0.3` |
 
-For 1.1.0, the release commit must pass `npm run check` (typecheck, lint,
-format and the test suite) with every upstream checkout set
+For 1.1.0 on pi-rex-agents, `npm run check` (typecheck, lint, format and the
+test suite) must pass with every upstream checkout set
 (`PSTACK_CURSOR_SOURCE`, `PSTACK_MIMIR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE`)
 and `PI_REX_AGENTS_SOURCE`, so the skill source hashes, the per-upstream
 scope pins and the host file and schema pins are checked against their
-pinned commits. A check whose variable is unset (for example roles
+pinned commits. The host pins (`c2177dff` and `7d35371`) are commits that
+pi-rex-agents contains. A check whose variable is unset (for example roles
 coexistence without `PI_HERDR_ROLES_PACK`) reports as skipped, not passed;
 the run's exact pass and skip counts belong in the release record, not in
 this file. What the suite proves:
@@ -40,12 +52,17 @@ this file. What the suite proves:
 - Content contracts check each skill's text: publishing grants, the trust
   rules for tracker content and transcripts, fail-closed preflights, session
   header checks, and the provenance hash of every shipped file.
+- Shipped files name the host pi-rex-agents and the pack pi-rex-pstack:
+  `test/host-naming.test.ts` fails on any other mention of the old names
+  unless its allowlist says why.
 - Shipped shell libraries run with piped answers and stubs: wizard's GitHub
   writes go only to the confirmed repository (under `/bin/bash`, 3.2 on
   macOS), and diagnosing-bugs' capture helper prints every value.
 
-None of this shows that a live model follows the skills, and real child
-launches in Rex or Herdr and worktree lifecycle are not covered here.
+The suite launches no children, and it strips the terminal variables (such
+as `REX_BLOCK`) from the Pi it starts. None of this shows that a live model
+follows the skills, and real child launches in Rex or Herdr, Rex's worktree
+refusal and worktree lifecycle are not covered here.
 
 For 1.0.0, the same verification story applied on pi-herdr-agents `>=3.10.0`
 with Matt Pocock's skills beside pstack's. Pass and skip counts for that
@@ -150,6 +167,8 @@ against it.
 Observed at host `7d35371f5d7d0df3edd208a1d5c9a187767d563b` with a
 deterministic provider (gates G1 to G7); they prove host mechanics, not model
 behavior. `skills/pstack/poteto-mode/references/fan-out.md` states them for agents.
+In a Rex terminal, pi-rex-agents refuses the worktree mechanics below; that
+file's **Worktrees in Rex** item says what to do instead.
 
 - Fan-out: three bare children launched in one turn each get one initial
   message and one delivery; dropout and cancel give exactly one terminal
@@ -247,8 +266,8 @@ was retired. The finding remains a host/Pi observation for any role pack that de
 
 ## Not covered by this package's tests
 
-Real child launches in Rex or Herdr, child-scope resource visibility, worktree lifecycle,
-the interactive TUI dialog itself, TUI `/new` and quit during a dialog, and
+Real child launches in Rex or Herdr, Rex's worktree refusal, child-scope
+resource visibility, worktree lifecycle, the interactive TUI dialog itself, TUI `/new` and quit during a dialog, and
 live-model behavior. These belong to the parent-owned sequential integration
 suite or later approved evaluations. This package's RPC and SDK checks answer
 the host's approval `select` dialog with scripted choices. The writer's own

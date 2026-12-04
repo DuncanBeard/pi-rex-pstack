@@ -312,10 +312,10 @@ describe("setup-repo content", () => {
 		// The repo's own tracker doc is the template with its repo filled in.
 		assert.equal(
 			read(`${SKILL_DIR}/issue-tracker-github.md`)
-				.replaceAll("<owner>/<repo>", "giuseppecrj/pi-herdr-pstack")
+				.replaceAll("<owner>/<repo>", "duncanbeard/pi-rex-pstack")
 				.replace(
 					"File issues only into the user's own repo.",
-					"File issues only into `giuseppecrj/pi-herdr-pstack`.",
+					"File issues only into `duncanbeard/pi-rex-pstack`.",
 				),
 			read("docs/agents/issue-tracker.md"),
 		);

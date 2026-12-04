@@ -345,10 +345,10 @@ describe("release docs describe 1.1.0 without drifting counts (C7)", () => {
 		const doc = flat("docs/compatibility.md");
 		assert.match(
 			doc,
-			/^# Compatibility Status: pi-rex-pstack `1\.1\.0`, on pi-rex-agents/,
+			/^# Compatibility Status: pi-rex-pstack `1\.1\.0`, on pi-rex-agents `311e5fa` \(based on pi-herdr-agents 3\.12\.1\)/,
 		);
 		const current = doc.slice(
-			doc.indexOf("For 1.1.0,"),
+			doc.indexOf("For 1.1.0 on pi-rex-agents,"),
 			doc.indexOf("For 1.0.0,"),
 		);
 		assert.ok(current.length > 0);
