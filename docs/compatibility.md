@@ -21,10 +21,12 @@ poteto-mode and the other skills do not depend on the newer host.
 
 In a Rex terminal, pi-rex-agents runs children as Rex blocks;
 when Pi runs inside the Herdr multiplexer, it runs them in Herdr.
-In Rex it refuses managed worktrees (`worktree` launches, `worktree_list` and
-`worktree_remove`), and it needs the `rex` CLI on `PATH`.
-`skills/pstack/poteto-mode/references/fan-out.md` (**Worktrees in Rex**) says
-what writers do instead.
+In Rex it refuses `worktree` launches, and it needs the `rex` CLI on `PATH`.
+Its `worktree_list` still lists managed worktrees from disk but shows
+`workspace: none`, so it cannot show whether a child still uses one, and
+`worktree_remove` in Rex is unverified.
+`skills/pstack/poteto-mode/references/fan-out.md` (**Worktrees in Rex**, in
+section 5) says what writers and cleanup do instead.
 
 | Component | Tested revision |
 | --- | --- |

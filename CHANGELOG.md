@@ -30,10 +30,14 @@ Rex terminal surface. The upstream skill pins are unchanged.
 
 ### Changes
 
-- poteto-mode's fan-out reference states that pi-rex-agents refuses managed
-  worktrees in a Rex terminal: run writers one at a time in the parent's
-  checkout, or start Pi inside Herdr for parallel worktree writers. The hub,
-  the delegation brief, Opening a PR and Worktree cleanup point to it.
+- poteto-mode's fan-out reference (section 5, **Worktrees in Rex**) states
+  that pi-rex-agents refuses `worktree` launches in a Rex terminal. Writers
+  that can share the parent's checkout run one at a time; a step that needs
+  isolated parallel writers is skipped, with an offer to continue in Pi
+  inside Herdr. In Rex, `worktree_list` cannot show whether a child still
+  uses a worktree, so Worktree cleanup leaves managed removals to Herdr. The
+  hub, swarm, the delegation brief, Opening a PR and Worktree cleanup point
+  to it.
 - `triage` checks a PR out under
   `~/.cache/pr-reviews/<repo>/pr-<number>-review`.
 - The README lists the known limits: no managed worktrees in Rex, and
