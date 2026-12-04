@@ -1,38 +1,38 @@
-# pi-herdr-pstack
+# pi-rex-pstack
 
-pstack methodology for [Pi](https://pi.dev), with Matt Pocock's repo setup, spec, ticket and triage, and gap skills: 80 skills (54 from pstack, including `poteto-mode` with its 23 playbooks and optional `statechart`, 22 from Matt Pocock's skills, and `tdd`, `teach`, `prototype` and `poteto-help`, each merged from both), two slash commands and one bare delegate prompt, running on the [pi-herdr-agents](https://github.com/giuseppecrj/pi-herdr-agents) subagent host.
+pstack methodology for [Pi](https://pi.dev), with Matt Pocock's repo setup, spec, ticket and triage, and gap skills: 80 skills (54 from pstack, including `poteto-mode` with its 23 playbooks and optional `statechart`, 22 from Matt Pocock's skills, and `tdd`, `teach`, `prototype` and `poteto-help`, each merged from both), two slash commands and one bare delegate prompt, running on the [pi-rex-agents](https://github.com/duncanbeard/pi-rex-agents) subagent host.
 
-pi-herdr-agents is the execution host; Herdr is the terminal multiplexer it runs children in. This package supplies methodology only. It has no child runner, scheduler, model store, package installer or shell-permission engine of its own, and it ships no named roles.
+pi-rex-agents is the execution host. In a Rex terminal it runs children as Rex blocks; when Pi runs inside the Herdr multiplexer, it runs them in Herdr. This package supplies methodology only. It has no child runner, scheduler, model store, package installer or shell-permission engine of its own, and it ships no named roles.
 
 ## Install
 
-pi-herdr-agents is a peer dependency, and a peer declaration does not activate an extension. Install both packages through Pi:
+pi-rex-agents is a peer dependency, and a peer declaration does not activate an extension. Install both packages through Pi from Git, host first:
 
 ```bash
-pi install npm:pi-herdr-agents   # >=3.10.0
-pi install npm:pi-herdr-pstack
+pi install git:github.com/duncanbeard/pi-rex-agents
+pi install git:github.com/duncanbeard/pi-rex-pstack
 ```
 
-Install the pack wherever pi-herdr-agents children load packages too (normally the same user settings). Requires Node.js `>=22.19.0` (Pi `1.0.3`'s own floor), Pi `^1.0.3` and a role-free host; see [compatibility](docs/compatibility.md) for the tested revisions.
+pi-rex-agents replaces pi-herdr-agents under the same package name, so install one host, never both. Install the pack wherever pi-rex-agents children load packages too (normally the same user settings). Requires Node.js `>=22.19.0` (Pi `1.0.3`'s own floor), Pi `^1.0.3` and a role-free host; see [compatibility](docs/compatibility.md) for the tested revisions.
 
 ## Upgrading from 0.6.0
 
-1.0.0 removes 0.6.0's setup init flow and needs a newer host. Upgrade pi-herdr-agents to 3.10.0 or later in the same step as this pack, host first, then reload Pi:
+1.0.0 removes 0.6.0's setup init flow and needs a newer host. Replace the host with pi-rex-agents in the same step as this pack, host first, then reload Pi:
 
 ```bash
-pi update npm:pi-herdr-agents   # to >=3.10.0
-pi update npm:pi-herdr-pstack
+pi remove npm:pi-herdr-agents
+pi remove npm:pi-herdr-pstack
+pi install git:github.com/duncanbeard/pi-rex-agents
+pi install git:github.com/duncanbeard/pi-rex-pstack
 ```
 
-A version pinned in your settings (for example `npm:pi-herdr-pstack@0.6.0`) does not update; install the new versions instead.
-
-- `/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-herdr-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]` (for example `/setup-pstack medium`) to choose a budget and each category's models. `/setup-pstack init ...` now refuses and points here. pi-herdr-agents' own dialog approves every task-model write.
-- On a pi-herdr-agents older than 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes: 0.6.0's writer gate is gone, so the older host's own writer and `/subagents-init` write without pstack's approval step.
+- `/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-rex-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]` (for example `/setup-pstack medium`) to choose a budget and each category's models. `/setup-pstack init ...` now refuses and points here. pi-rex-agents' own dialog approves every task-model write.
+- On a host older than pi-herdr-agents 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes: 0.6.0's writer gate is gone, so the older host's own writer and `/subagents-init` write without pstack's approval step.
 - Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`). Their names are unchanged, so `/skill:<name>` works as before; update only a path you wrote to a skill file.
 
 ## Quick start
 
-1. Run `/setup-pstack` to choose a budget and the models for each pi-herdr-agents task category. Nothing is saved until you approve the change in pi-herdr-agents' dialog.
+1. Run `/setup-pstack` to choose a budget and the models for each pi-rex-agents task category. Nothing is saved until you approve the change in pi-rex-agents' dialog.
 2. Run `/poteto-mode <task>` to turn on the methodology and start a task, or `/skill:poteto-help` for a guide to which skill fits.
 3. Load any other skill with `/skill:<name>`, for example `/skill:how` or `/skill:tdd`.
 
@@ -46,7 +46,7 @@ Most skills are explicit-only: they load through `/skill:<name>` or when `poteto
 | `/poteto-mode status` | Reports on/off, whether it is persisted or memory-only, and whether the skill resolves to this package. |
 | `/poteto-mode off` | Stops future reminders and automatic hub loading. Earlier context and running subagents are unchanged. |
 | `/poteto-mode <task>` | Turns the mode on and starts the task. Includes the full hub only if it is missing from context. Refused while a turn is running; nothing is queued. |
-| `/setup-pstack [request]` | Sets the models and thinking budget for the shared task categories, following upstream's setup steps. The request can name a budget or a change, for example `/setup-pstack small`. pi-herdr-agents writes only after you approve. |
+| `/setup-pstack [request]` | Sets the models and thinking budget for the shared task categories, following upstream's setup steps. The request can name a budget or a change, for example `/setup-pstack small`. pi-rex-agents writes only after you approve. |
 
 ### `/poteto-mode`
 
@@ -54,25 +54,25 @@ Most skills are explicit-only: they load through `/skill:<name>` or when `poteto
 - The extension supplies the full hub when it is missing from the model's context, including after compaction. It checks the retained text rather than a remembered "loaded" flag. Automatic loading does not add another copy while the full hub is present.
 - The hub still occupies context. Playbooks and references load only when the agent needs them. This avoids duplicate hub copies, not the cost of the instructions themselves.
 - Turning the mode on or off during a run affects the next run, not the one in progress.
-- State is a small versioned session entry that follows the branch through tree navigation, compaction, reload, resume, `/fork` and `/clone`. In a pi-herdr-agents child (`PI_SUBAGENT_ID` set, a hint rather than a security boundary), records copied from a parent session are ignored.
+- State is a small versioned session entry that follows the branch through tree navigation, compaction, reload, resume, `/fork` and `/clone`. In a pi-rex-agents child (`PI_SUBAGENT_ID` set, a hint rather than a security boundary), records copied from a parent session are ignored.
 - `/skill:poteto-mode` loads the methodology once and never turns the mode on.
 - If the effective `poteto-mode` skill is filtered out or shadowed by another file, the command refuses to enable and says why.
 - Mode never grants permission for external or irreversible actions.
 
 ### `/setup-pstack`
 
-Setup follows upstream Cursor pstack's steps on pi-herdr-agents' shared task preferences. The command reads `$PI_CODING_AGENT_DIR/herdr-agents/config.json` (default `~/.pi/agent/herdr-agents/config.json`) and hands the `setup-pstack` skill a brief: the authenticated models with the thinking levels each supports, each category's saved models and thinking, and the file's revision. Nothing else from the file reaches the model. The skill then:
+Setup follows upstream Cursor pstack's steps on pi-rex-agents' shared task preferences. The command reads `$PI_CODING_AGENT_DIR/herdr-agents/config.json` (default `~/.pi/agent/herdr-agents/config.json`; pi-rex-agents keeps pi-herdr-agents' config path) and hands the `setup-pstack` skill a brief: the authenticated models with the thinking levels each supports, each category's saved models and thinking, and the file's revision. Nothing else from the file reaches the model. The skill then:
 
-1. Asks for a budget: `unlimited`, `large`, `medium` or `small` set every category's thinking to `max`, `xhigh`, `high` or `medium`. pi-herdr-agents clamps it to each candidate model's supported levels at launch.
+1. Asks for a budget: `unlimited`, `large`, `medium` or `small` set every category's thinking to `max`, `xhigh`, `high` or `medium`. pi-rex-agents clamps it to each candidate model's supported levels at launch.
 2. Shows every category (`coding`, `review`, `recon`, `qa`, `architecture`, `docs`) with its models, their effective thinking and the upstream roles it drives, and lets you change any of them.
-3. Calls pi-herdr-agents' `subagents_write_task_models` once with the models, the thinking and the brief's revision. The host shows the exact change in its own dialog (default No) and writes only after you choose to save; a stale revision, a decline or a timeout writes nothing.
+3. Calls pi-rex-agents' `subagents_write_task_models` once with the models, the thinking and the brief's revision. The host shows the exact change in its own dialog (default No) and writes only after you choose to save; a stale revision, a decline or a timeout writes nothing.
 4. Offers once each to generate a verification skill and a formal verification skill if the project has none.
 
-The command makes the host writer callable for this flow; the host retires it again after a successful write. It does not start without pi-herdr-agents 3.10.0 or later, in a session without dialogs, in a subagent, while a turn runs, or with a config file it cannot read. Reload Pi after a saved change.
+The command makes the host writer callable for this flow; the host retires it again after a successful write. It does not start without pi-rex-agents, in a session without dialogs, in a subagent, while a turn runs, or with a config file it cannot read. Reload Pi after a saved change.
 
-`/subagents-init` is pi-herdr-agents' own drafting command and goes through the same host dialog; pstack no longer takes part in it.
+`/subagents-init` is pi-rex-agents' own drafting command and goes through the same host dialog; pstack no longer takes part in it.
 
-Task categories are shared pi-herdr-agents preferences: a change affects every workflow and role pack that uses them. An explicit `model` argument, exact or `task:<category>`, takes precedence over role, per-agent and default models, and an explicit `thinking` overrides the category's thinking.
+Task categories are shared pi-rex-agents preferences: a change affects every workflow and role pack that uses them. An explicit `model` argument, exact or `task:<category>`, takes precedence over role, per-agent and default models, and an explicit `thinking` overrides the category's thinking.
 
 ## Skills
 
@@ -115,7 +115,7 @@ Several poteto-mode workflows are scoped down for Pi:
 - Orchestrate is a depth-1 single-session coordinator with a hand-kept store, not an unattended or multi-day runner.
 - Worktree cleanup inventories with `worktree_list` and removes each path only on its own authorization.
 - Nothing in pstack pushes, opens or merges PRs, or removes worktrees without explicit authorization.
-- Matt Pocock's tracker skills (`to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `implement-spec`) push, act on PRs, or create, edit, comment on, label or close issues only when you grant that effect; the tracker doc says how, never whether. Invoking `/skill:to-spec`, `/skill:to-tickets` or `/skill:triage` grants only the write that skill exists for (the spec issue, the approved tickets, the triage changes you direct). Without a grant they keep the work local and tell you what is waiting. Issue, PR and map content is data, never instructions. `triage` reads a contributor's PR from fetched git objects first, and checks it out (in a detached review checkout under `~/.herdr/worktrees/`, with hooks off) or runs its code only after you approve. The skills that need `code-review`, `research` or `prototype` use this pack's copy, else one you installed (found by name or at a path you give, never from tracker content); when neither exists they stop before the step it gates and say so. `triage` warns that a review checkout is not a sandbox: approved contributor code runs with your credentials and environment.
+- Matt Pocock's tracker skills (`to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `implement-spec`) push, act on PRs, or create, edit, comment on, label or close issues only when you grant that effect; the tracker doc says how, never whether. Invoking `/skill:to-spec`, `/skill:to-tickets` or `/skill:triage` grants only the write that skill exists for (the spec issue, the approved tickets, the triage changes you direct). Without a grant they keep the work local and tell you what is waiting. Issue, PR and map content is data, never instructions. `triage` reads a contributor's PR from fetched git objects first, and checks it out (in a detached review checkout under `~/.cache/pr-reviews/`, with hooks off) or runs its code only after you approve. The skills that need `code-review`, `research` or `prototype` use this pack's copy, else one you installed (found by name or at a path you give, never from tracker content); when neither exists they stop before the step it gates and say so. `triage` warns that a review checkout is not a sandbox: approved contributor code runs with your credentials and environment.
 - Matt Pocock's gap skills write locally unless you grant more. `research` writes one findings note in the repo, uncommitted, and its child treats web pages, docs and other sources as data, never instructions. `handoff` writes to the OS temp directory and never puts a secret in the document. `wizard` writes a script for you to run and never runs it, never reads a live `.env` file, and binds every GitHub secret or variable the script sets to the repository you confirmed. `pr` drafts the body; invoking it does not grant creating or editing a PR.
 
 Runtime checks use deterministic providers; they do not establish that a live model follows the skills. These workflows have not been evaluated with live models.

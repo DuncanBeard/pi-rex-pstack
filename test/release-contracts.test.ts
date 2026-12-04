@@ -172,11 +172,11 @@ describe("upgrading from 0.6.0 (C1)", () => {
 
 	it("covers the host upgrade, the removed commands, older hosts and moved skills", () => {
 		for (const phrase of [
-			"Upgrade pi-herdr-agents to 3.10.0 or later in the same step as this pack, host first, then reload Pi",
-			"pi update npm:pi-herdr-agents # to >=3.10.0",
-			"`/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-herdr-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]`",
+			"Replace the host with pi-rex-agents in the same step as this pack, host first, then reload Pi",
+			"pi remove npm:pi-herdr-agents pi remove npm:pi-herdr-pstack pi install git:github.com/duncanbeard/pi-rex-agents pi install git:github.com/duncanbeard/pi-rex-pstack",
+			"`/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-rex-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]`",
 			"`/setup-pstack init ...` now refuses and points here.",
-			"On a pi-herdr-agents older than 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes",
+			"On a host older than pi-herdr-agents 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes",
 			"Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`). Their names are unchanged",
 		])
 			assert.ok(section.includes(phrase), phrase);
@@ -345,7 +345,7 @@ describe("release docs describe 1.1.0 without drifting counts (C7)", () => {
 		const doc = flat("docs/compatibility.md");
 		assert.match(
 			doc,
-			/^# Compatibility Status: pi-herdr-pstack `1\.1\.0`, on pi-herdr-agents `>=3\.10\.0`/,
+			/^# Compatibility Status: pi-rex-pstack `1\.1\.0`, on pi-rex-agents/,
 		);
 		const current = doc.slice(
 			doc.indexOf("For 1.1.0,"),

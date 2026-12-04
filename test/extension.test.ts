@@ -13,7 +13,7 @@ import {
 import { PACK_ROOT } from "./helpers/rpc.ts";
 
 const EXTENSION = join(PACK_ROOT, "pi-extension", "pstack", "index.ts");
-/** pi-herdr-agents' public role-pack discovery event. */
+/** pi-rex-agents' public role-pack discovery event. */
 const ROLE_DISCOVERY_EVENT = "pi-herdr-subagents:roles:discover:v1";
 
 function discover(bus: ReturnType<typeof createEventBus>): string[] {
@@ -27,7 +27,7 @@ function discover(bus: ReturnType<typeof createEventBus>): string[] {
 
 describe("extension in a real SDK session", () => {
 	it("registers its two commands and contributes no role directory, across reloads", async () => {
-		const root = mkdtempSync(join(tmpdir(), "pi-herdr-pstack-sdk-"));
+		const root = mkdtempSync(join(tmpdir(), "pi-rex-pstack-sdk-"));
 		const cwd = join(root, "work");
 		const agentDir = join(root, "agent");
 		mkdirSync(cwd);

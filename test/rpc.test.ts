@@ -61,7 +61,7 @@ function roleLines(listing: string): string[] {
 
 const OWN_COMMANDS = ["poteto-mode", "setup-pstack"];
 
-describe("installed pack without pi-herdr-agents", () => {
+describe("installed pack without pi-rex-agents", () => {
 	it("registers only its two commands and its skills, without host diagnostics", async () => {
 		const pi = new IsolatedPi({ packages: [PACK_ROOT] });
 		try {
@@ -258,7 +258,7 @@ function assertNoCommandCollisions(listed: CommandInfo[]) {
 
 // Role-free expectations always apply to PI_REX_AGENTS_HOST; a host that
 // bundles roles must fail here rather than loosen them.
-describe("installed pack with a real role-free pi-herdr-agents host", () => {
+describe("installed pack with a real role-free pi-rex-agents host", () => {
 	it("lists no roles, since pstack contributes none, with no collisions or retired commands", async () => {
 		const pi = new IsolatedPi({ packages: [PACK_ROOT, hostRoot] });
 		try {

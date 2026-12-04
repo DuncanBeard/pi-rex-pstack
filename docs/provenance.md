@@ -67,7 +67,7 @@ table check until it gets a row here.
 | `pstack/agents/comment-sicko.md` | carried: context source for `skills/pstack/no-comments/references/comment-sicko.md` (adapted from mimir's copy; Wave 3) |
 | `pstack/agents/poteto-agent.md` | excluded: a named role; pstack ships no named roles (Wave 2: role removal) |
 | `pstack/docs/guide/**` (11 Markdown pages, 6 images) | excluded: under decision Q1 |
-| `pstack/docs/harness/claude-code.md` | excluded: Claude Code harness adapter; this pack stays Pi/pi-herdr-agents only |
+| `pstack/docs/harness/claude-code.md` | excluded: Claude Code harness adapter; this pack stays Pi/pi-rex-agents only |
 
 No file under these roots is in the not-yet-carried state. Between the previous
 pin `190d28736eff128ec94f502a22c7fe0c4b56cd37` and the 8b3326d pin, `docs/guide/06-verify-and-ship.md`
@@ -130,7 +130,7 @@ and stay in the mimir list, where they exist.
 | `skills/productivity/wait-what` | excluded for now: no issue names it, so it needs a decision |
 
 `setup-repo` adapts Matt's `setup-matt-pocock-skills` for Pi and
-pi-herdr-agents. It keeps the upstream process and wording. It changes only the
+pi-rex-agents. It keeps the upstream process and wording. It changes only the
 name, `/skill:` command syntax, the instruction file order (`AGENTS.md`, then
 `CLAUDE.md`, never a second file), a never-file-into-either-upstream rule, an
 explicit approval before labels, remotes or files, the triage check (Pi hides
@@ -152,7 +152,7 @@ the pack, setup-repo's triage-label section runs.
 
 The spec, ticket and triage flow (#33) adapts ten more skills the same way:
 upstream's wording, process and `disable-model-invocation` values stay, and
-only what Pi and pi-herdr-agents require changes. Each file's provenance entry
+only what Pi and pi-rex-agents require changes. Each file's provenance entry
 says what changed. In summary:
 
 - Pi has no Skill tool. A skill that loads another reads its `SKILL.md` by a
@@ -168,7 +168,7 @@ says what changed. In summary:
   each command as that doc writes it, with its `-R <owner>/<repo>`, never the
   CLI's implicit default repo. Skills that apply labels ask the user before
   creating one the tracker lacks.
-- Sub-agents and background agents became pi-herdr-agents `subagent` launches
+- Sub-agents and background agents became pi-rex-agents `subagent` launches
   with `fork: false`, an explicit `model` (`task:recon` or `task:coding`) and
   `thinking`, and results that arrive on their own, never polled.
   `implement-spec` gives implementers a `worktree` based on the integration
@@ -200,7 +200,7 @@ says what changed. In summary:
   objects (`git diff`/`git show` with `--no-ext-diff --no-textconv`, no
   checkout), says that a checkout is not a sandbox (creating one can run hooks
   and filter drivers), and creates a detached review checkout under
-  `~/.herdr/worktrees/<repo>/pr-<number>-review`, with
+  `~/.cache/pr-reviews/<repo>/pr-<number>-review`, with
   `core.hooksPath=/dev/null`, or runs contributor-controlled code, only after
   the user approves knowing it runs with their credentials and environment (or
   in an isolated environment they provide). A PR whose `.gitattributes` names
@@ -236,7 +236,7 @@ byte for byte. Each file's provenance entry says what changed. In summary:
   `/codebase-design` mentions became the `codebase-design` skill, `wizard`'s
   template header names `/skill:wizard`, and relative Markdown links became
   backticked file names, as in #33.
-- Background agents and sub-agents became bare pi-herdr-agents `subagent`
+- Background agents and sub-agents became bare pi-rex-agents `subagent`
   launches with `fork: false`, an explicit `model` and `thinking`, and results
   that arrive on their own, never polled: `research`'s researcher
   (`task:recon`, `medium`, no worktree, one findings file, no commit, push or
@@ -395,7 +395,7 @@ Issue #37 decides each pair of overlapping skills. Batch A implements decisions
   and `implement` asks before modifying a file that was already untracked. It
   then reviews its uncommitted work before it commits; `implement-spec` records
   the commit its integration branch starts from and reviews that branch as
-  committed work. The two reviewers are bare pi-herdr-agents subagents with
+  committed work. The two reviewers are bare pi-rex-agents subagents with
   `task:review`, `thinking` only when that category has none, and no worktree,
   because a worktree starts from committed state. `tdd` names it where it
   defers refactoring.
@@ -520,7 +520,7 @@ skills.
 `poteto.md` first appeared in pi-herdr-agents' launch commit `4fa3f26` and was
 moved here byte-identical in Wave 1. `test/fixtures/provenance.json` records the
 SHA-256 of each source blob and destination; `npm test` fails on unreviewed
-drift and, when a pi-herdr-agents checkout is available, reproduces each source
+drift and, when a pi-rex-agents checkout is available, reproduces each source
 hash from the source commit.
 
 Wave 1 also added `pi-extension/pstack/{index,roles}.ts` (a role-pack bridge
@@ -565,7 +565,7 @@ upstream pstack, recorded separately from the Wave 1 role fixture in
 steps and wording where Pi allows: detect models, load current state, budget,
 map and confirm, validate, write, confirm, and offer once each the
 verification and formal verification skills. What changed from upstream: it
-writes pi-herdr-agents' `models.tasks` and `models.tasksThinking` instead of
+writes pi-rex-agents' `models.tasks` and `models.tasksThinking` instead of
 a Cursor rule file; the budget ladder sets every category's thinking (`max`,
 `xhigh`, `high`, `medium`), which the host clamps per candidate instead of
 Cursor's per-slug effort tokens; upstream's roles are mapped onto the six
@@ -581,7 +581,7 @@ The fixture records, for every shipped file, its SHA-256, each source path and
 blob hash at the pinned commit, and what changed. The adaptations share four
 themes:
 
-- Delegation uses pi-herdr-agents' public single-call `subagent` schema (tested
+- Delegation uses pi-rex-agents' public single-call `subagent` schema (tested
   host `e262c584f54a7c8d60eb1fa5510f47c1299e3801`). Every delegate is a
   deliberate bare delegate with a bounded reference prompt: implementer,
   investigator, reviewer or verifier. Upstream `poteto-agent`, `role`/`tasks`/`chain`,
@@ -592,7 +592,7 @@ themes:
   shell-command guard, so this is behavioral, not enforced.
 - Platform tools (`set_tasks`, `AskQuestion`, `/loop`, Cursor transcripts,
   `cursor-team-kit` control and cleanup skills, the Cursor rule file) are
-  replaced by Pi or pi-herdr-agents equivalents or by explicit manual steps.
+  replaced by Pi or pi-rex-agents equivalents or by explicit manual steps.
 - Skills from later waves keep their names. Every reference to one is marked
   planned W3 or planned W4 on the line that makes it, with a safe manual
   equivalent or a reported skip. Wave 2 listed 96 exact references in

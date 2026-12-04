@@ -91,7 +91,7 @@ const resolveTlaTsCli = (): string => {
     return path.join(path.dirname(require.resolve("tla-ts/package.json")), "dist", "cli.js");
   } catch (error) {
     throw new Error(
-      `Cannot find tla-ts. Run npm install in the pi-herdr-pstack package so the tla-ts dependency is present.\n${messageOf(error)}`,
+      `Cannot find tla-ts. Run npm install in the pi-rex-pstack package so the tla-ts dependency is present.\n${messageOf(error)}`,
     );
   }
 };

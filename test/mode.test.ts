@@ -913,7 +913,7 @@ describe("mode across Pi session transitions", () => {
 			await parent.close({ keepRoot: true });
 		}
 		try {
-			// Emulates pi-herdr-agents fork seeding: a new header, copied entries.
+			// Emulates pi-rex-agents fork seeding: a new header, copied entries.
 			const lines = readFileSync(parentFile, "utf8")
 				.split("\n")
 				.filter(Boolean);

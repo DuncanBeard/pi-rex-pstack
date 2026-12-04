@@ -39,7 +39,7 @@ const AMBIENT_ENV =
 export type UiCall = { method: string; args: unknown[] };
 
 export type SdkOptions = {
-	/** Extra package roots, e.g. the real pi-herdr-agents host. */
+	/** Extra package roots, e.g. the real pi-rex-agents host. */
 	packages?: string[];
 	/** Package roots or extension files that load before pstack. */
 	packagesBefore?: string[];
@@ -69,7 +69,7 @@ export type SdkOptions = {
  * Environment variables are process-global, so sessions must not overlap.
  */
 export class SdkPi {
-	readonly root = mkdtempSync(join(tmpdir(), "pi-herdr-pstack-sdk-"));
+	readonly root = mkdtempSync(join(tmpdir(), "pi-rex-pstack-sdk-"));
 	readonly agentDir = join(this.root, "agent");
 	readonly configPath = join(this.agentDir, "herdr-agents", "config.json");
 	readonly work = join(this.root, "work");

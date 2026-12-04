@@ -227,7 +227,7 @@ const CODE_REVIEW_RULES: Rule[] = [
 	// Delegation (poteto-mode references/delegation.md).
 	[
 		"parallel reviewers with an explicit model, and thinking only without configured thinking",
-		/Launch both in the same turn with pi-herdr-agents' `subagent` tool: `fork: false`, an explicit `model` \(`task:review`\) and `thinking` \(`medium`, only when `review` has no configured thinking\), `tools: "read, bash"`/,
+		/Launch both in the same turn with pi-rex-agents' `subagent` tool: `fork: false`, an explicit `model` \(`task:review`\) and `thinking` \(`medium`, only when `review` has no configured thinking\), `tools: "read, bash"`/,
 	],
 	[
 		"no worktree, so the reviewers see uncommitted work",
@@ -945,12 +945,12 @@ const HELP_RULES: Rule[] = [
 		/For a help question, don't start the work\./,
 	],
 	[
-		"install through Pi with pi-herdr-agents as the host",
-		/1\. Install pi-herdr-agents and pi-herdr-pstack through Pi\. pi-herdr-agents is the execution host and an explicit prerequisite/,
+		"install from Git through Pi with pi-rex-agents as the only host",
+		/1\. Install pi-rex-agents, then pi-rex-pstack, through Pi from Git: `pi install git:github\.com\/duncanbeard\/pi-rex-agents`, then `pi install git:github\.com\/duncanbeard\/pi-rex-pstack`\. pi-rex-agents is the execution host and an explicit prerequisite: .*? pi-rex-agents replaces pi-herdr-agents under the same package name, so install one host, never both\./,
 	],
 	[
 		"the /setup-pstack budget and the host's approval dialog",
-		/2\. Run `\/setup-pstack`, optionally with a budget or a request.*pi-herdr-agents then shows the exact change and writes it only after the user approves\./,
+		/2\. Run `\/setup-pstack`, optionally with a budget or a request.*pi-rex-agents then shows the exact change and writes it only after the user approves\./,
 	],
 	[
 		"reading the setup brief instead of the config",
@@ -1173,7 +1173,7 @@ describe("poteto-help merges ask-matt (content contract, not behavior proof)", (
 			[
 				[
 					"the Pi adaptation line",
-					/his `\/clear` is Pi's `\/new`, his `\/handoff` is `\/skill:handoff`, and a subagent is a pi-herdr-agents `subagent` launch\./,
+					/his `\/clear` is Pi's `\/new`, his `\/handoff` is `\/skill:handoff`, and a subagent is a pi-rex-agents `subagent` launch\./,
 				],
 				[
 					"the ordered tree",

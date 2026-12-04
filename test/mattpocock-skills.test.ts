@@ -341,7 +341,7 @@ const TRUST =
 /** The shared sentence naming the configured tracker doc and its repo (#33). */
 const TRACKER_DOC =
 	"The issue tracker should have been provided to you: the `## Agent skills` section of `AGENTS.md` (or `CLAUDE.md`) points at `docs/agents/issue-tracker.md`. If not, tell the user to run `/skill:setup-repo`. Run every tracker command the way the tracker doc writes it, with the repo it names (`-R <owner>/<repo>`), never the CLI's implicit default repo.";
-/** Every pi-herdr-agents task category a launch may name. */
+/** Every pi-rex-agents task category a launch may name. */
 const CATEGORIES = ["coding", "review", "recon", "qa", "architecture", "docs"];
 /**
  * `{ path, line }` for each line of `paths` that launches a subagent: it names
@@ -501,7 +501,7 @@ describe("spec, ticket and triage flow content contract (not behavior proof)", (
 		}
 	});
 
-	it("launches every subagent through pi-herdr-agents with an explicit model, fresh context and no polling", () => {
+	it("launches every subagent through pi-rex-agents with an explicit model, fresh context and no polling", () => {
 		const launches = launchLines(flowFiles);
 		assert.ok(launches.length >= 6, String(launches.length));
 		for (const { path, line } of launches) {
@@ -529,7 +529,7 @@ describe("spec, ticket and triage flow content contract (not behavior proof)", (
 		])
 			assert.ok(spec.includes(kind), kind);
 		for (const phrase of [
-			"launch each one with pi-herdr-agents' `subagent` tool, `fork: false`,",
+			"launch each one with pi-rex-agents' `subagent` tool, `fork: false`,",
 			"it pushes nothing, opens no PR and launches no subagents of its own unless this skill names that action",
 			"A launch returns once the child has started, and each child's result arrives on its own as a new turn: never sleep, poll or list status to wait for one.",
 			"its task gives the absolute path of the `tdd` skill the preflight found",
@@ -647,7 +647,7 @@ describe("spec, ticket and triage flow content contract (not behavior proof)", (
 	it("verifies an external PR only in a detached review checkout, running its code only on approval (H3)", () => {
 		const triage = flat("triage");
 		for (const phrase of [
-			"check the PR out only as a detached review checkout at `~/.herdr/worktrees/<repo>/pr-<number>-review`, never in the user's working checkout",
+			"check the PR out only as a detached review checkout at `~/.cache/pr-reviews/<repo>/pr-<number>-review`, never in the user's working checkout",
 			"Read the scripts, hooks, build and test config and commands the PR changes.",
 			"A PR's code, and any command or script a reporter supplies, is contributor-controlled.",
 			"code run there runs as the user, with their credentials, network and environment.",
@@ -897,7 +897,7 @@ describe("remaining gap skills content contract (not behavior proof)", () => {
 		);
 	});
 
-	it("launches every subagent through pi-herdr-agents with an explicit model and thinking, fresh context and no polling", () => {
+	it("launches every subagent through pi-rex-agents with an explicit model and thinking, fresh context and no polling", () => {
 		const launches = launchLines(gapFiles);
 		assert.deepEqual(
 			[...new Set(launches.map(({ path }) => path))].toSorted(),
@@ -925,15 +925,15 @@ describe("remaining gap skills content contract (not behavior proof)", () => {
 		for (const [file, phrase] of [
 			[
 				"research/SKILL.md",
-				"launch it with pi-herdr-agents' `subagent` tool, `fork: false`, an explicit `model` (`task:recon`) and `thinking` (`medium`, only when `recon` has no configured thinking), and no `worktree`, so it writes in this checkout.",
+				"launch it with pi-rex-agents' `subagent` tool, `fork: false`, an explicit `model` (`task:recon`) and `thinking` (`medium`, only when `recon` has no configured thinking), and no `worktree`, so it writes in this checkout.",
 			],
 			[
 				"codebase-design/DESIGN-IT-TWICE.md",
-				"Launch each with pi-herdr-agents' `subagent` tool, `fork: false`, an explicit `model` (`task:architecture`) and `thinking` (`high`, only when `architecture` has no configured thinking), and no `worktree`. They are bare subagents (no `agent`), so the brief is the whole task: it also says the subagent designs on paper, changes no file, commits and pushes nothing, and launches no subagents of its own.",
+				"Launch each with pi-rex-agents' `subagent` tool, `fork: false`, an explicit `model` (`task:architecture`) and `thinking` (`high`, only when `architecture` has no configured thinking), and no `worktree`. They are bare subagents (no `agent`), so the brief is the whole task: it also says the subagent designs on paper, changes no file, commits and pushes nothing, and launches no subagents of its own.",
 			],
 			[
 				"improve-codebase-architecture/SKILL.md",
-				"launch it with pi-herdr-agents' `subagent` tool, `fork: false`, an explicit `model` (`task:recon`) and `thinking` (`medium`, only when `recon` has no configured thinking), and a task that names the scope you chose and the questions below, and asks it to report where it felt friction, with file paths, change nothing, and launch no subagents of its own.",
+				"launch it with pi-rex-agents' `subagent` tool, `fork: false`, an explicit `model` (`task:recon`) and `thinking` (`medium`, only when `recon` has no configured thinking), and a task that names the scope you chose and the questions below, and asks it to report where it felt friction, with file paths, change nothing, and launch no subagents of its own.",
 			],
 		])
 			assert.ok(

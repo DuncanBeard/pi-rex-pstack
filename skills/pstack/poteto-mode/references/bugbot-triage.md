@@ -16,7 +16,7 @@ When in doubt, ask. Skipping a noisy code-quality comment is cheap; skipping a r
 
 ## Learned pattern format
 
-Propose future patterns as a change to this file in the pi-herdr-pstack source repository, not by editing an installed copy. Use this shape:
+Propose future patterns as a change to this file in the pi-rex-pstack source repository, not by editing an installed copy. Use this shape:
 
 ```markdown
 ### <short pattern name>

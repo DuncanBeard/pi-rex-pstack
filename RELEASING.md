@@ -9,7 +9,7 @@ The `1.1.0` release syncs the cursor/plugins pin to `bf0c7cd` (pstack
 fixes on the pack `tla-ts` runner, and inventory updates for Cursor's
 one-file how/why collapse (pack how/why stay on the frozen mimir primary).
 
-The `1.0.0` release is a major version. The pi-herdr-agents peer is
+The `1.0.0` release is a major version. The `pi-herdr-agents` peer is
 `>=3.10.0`; `/setup-pstack` saves through the host's own approval dialog;
 `/setup-pstack init` and `pstack_apply_task_models` are removed; and Matt
 Pocock's skills ship beside pstack's, in folders by upstream (see the README's
@@ -57,7 +57,7 @@ auto-install peers. Host checks run against pi-rex-agents pinned by commit
 through `PI_REX_AGENTS_HOST`; the pinned Pi dev dependency supplies the
 runtime. That devDependency is a Git dependency, which npm 12 refuses by
 default, so `.npmrc` also sets `allow-git=root`. `.npmrc` is not packed, so it does not affect consumers. Pi users
-still install and enable pi-herdr-agents themselves; a peer declaration does not
+still install and enable pi-rex-agents themselves; a peer declaration does not
 activate an extension.
 
 ## Release gates

@@ -18,7 +18,7 @@ Use the caller's files or diff. Otherwise use the current diff against the base 
 
 ## Comment Sicko
 
-Comment Sicko is a deliberate bare delegate, not a named role. Pstack registers no roles. Its prompt is `references/comment-sicko.md`. It edits comments in your checkout and never application code. It runs while you wait, and you review its diff. Launch it through pi-herdr-agents' `subagent` tool with this call:
+Comment Sicko is a deliberate bare delegate, not a named role. Pstack registers no roles. Its prompt is `references/comment-sicko.md`. It edits comments in your checkout and never application code. It runs while you wait, and you review its diff. Launch it through pi-rex-agents' `subagent` tool with this call:
 
 ```json subagent
 {
@@ -34,7 +34,7 @@ Comment Sicko is a deliberate bare delegate, not a named role. Pstack registers 
 - Read `references/comment-sicko.md` and pass its full contents as `systemPrompt`. Do not paraphrase, shorten or add to it.
 - If that file is missing, unreadable or filtered out of this package, stop and report it. Never launch Comment Sicko, or any bare child in its place, without that prompt.
 - Choose `model` at launch. Use `task:review`, or an exact authenticated `<provider>/<model-id>` from the live catalog when the review must come from a different model family than the author. Use `medium` thinking, or `high` for a large diff; on `task:review` set it only when that category has no configured thinking.
-- `fork: false` is required, not a preference: pi-herdr-agents delivers a bare child's `systemPrompt` only to a standalone child, as a role block at the top of its first message, and drops it for a forked child. Give it no `worktree`. It edits the checkout you are in, so no other writer touches the scoped files while it runs.
+- `fork: false` is required, not a preference: pi-rex-agents delivers a bare child's `systemPrompt` only to a standalone child, as a role block at the top of its first message, and drops it for a forked child. Give it no `worktree`. It edits the checkout you are in, so no other writer touches the scoped files while it runs.
 - Bash is not sandboxed. The `tools` list narrows what it is offered, not what it can do. Step 2 is where you enforce its limits.
 
 ## Steps

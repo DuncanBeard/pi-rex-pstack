@@ -681,7 +681,7 @@ describe("shipped skill tree", () => {
 	}, () => {
 		const { skills, diagnostics } = loadSkillsFromDir({
 			dir: join(PACK_ROOT, "skills/pstack/make-bot-ui"),
-			source: "pi-herdr-pstack",
+			source: "pi-rex-pstack",
 		});
 		assert.deepEqual(diagnostics, []);
 		assert.deepEqual(
@@ -739,7 +739,7 @@ describe("shipped skill tree", () => {
 
 		const { skills, diagnostics } = loadSkillsFromDir({
 			dir: join(PACK_ROOT, "skills"),
-			source: "pi-herdr-pstack",
+			source: "pi-rex-pstack",
 		});
 		assert.deepEqual(diagnostics, []);
 		assert.deepEqual(
@@ -1975,7 +1975,7 @@ describe("authorization boundaries", () => {
 		const setup = read("skills/pstack/setup-pstack/SKILL.md");
 		assert.match(
 			setup,
-			/Never edit the pi-herdr-agents config with the write, edit or bash tools/,
+			/Never edit the pi-rex-agents config with the write, edit or bash tools/,
 		);
 		assert.match(setup, /Call `subagents_write_task_models` once with:/);
 		assert.match(

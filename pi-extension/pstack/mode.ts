@@ -15,13 +15,13 @@ import {
 	type SkillResolution,
 } from "./resources.ts";
 
-export const MODE_ENTRY_TYPE = "pi-herdr-pstack:poteto-mode";
+export const MODE_ENTRY_TYPE = "pi-rex-pstack:poteto-mode";
 export const MODE_SECTION = "pstack_poteto_mode";
 /** Hidden custom message carrying the full hub when it is missing from context. */
-export const HUB_MESSAGE_TYPE = "pi-herdr-pstack:poteto-hub";
+export const HUB_MESSAGE_TYPE = "pi-rex-pstack:poteto-hub";
 /** Request-only copy of the section for runs Pi starts without a prompt. */
-export const REMINDER_MESSAGE_TYPE = "pi-herdr-pstack:poteto-reminder";
-const STATUS_KEY = "pi-herdr-pstack";
+export const REMINDER_MESSAGE_TYPE = "pi-rex-pstack:poteto-reminder";
+const STATUS_KEY = "pi-rex-pstack";
 
 /** Version 1 of the persisted mode record. Any other shape is invalid. */
 export type ModeEntry = { v: 1; active: boolean; owner: string };
@@ -46,7 +46,7 @@ export type ModeState = {
 };
 
 /**
- * Reduces the active branch, oldest first. Inside a pi-herdr-agents child
+ * Reduces the active branch, oldest first. Inside a pi-rex-agents child
  * (`childContext`), records owned by another Pi session are history copied by
  * fork seeding, not the child's own activation, so they are skipped.
  */
@@ -205,7 +205,7 @@ export function registerPotetoMode(pi: ExtensionAPI): void {
 		resolution: SkillResolution,
 	) {
 		ctx.ui.notify(
-			`poteto-mode was not enabled. ${describeSkill("poteto-mode", resolution)}. Enable or unshadow the pi-herdr-pstack skill, then retry.`,
+			`poteto-mode was not enabled. ${describeSkill("poteto-mode", resolution)}. Enable or unshadow the pi-rex-pstack skill, then retry.`,
 			"warning",
 		);
 	}

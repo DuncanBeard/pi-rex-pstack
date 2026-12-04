@@ -608,7 +608,7 @@
 		},
 		{
 			"path": "skills/pstack/statechart/scripts/run.ts",
-			"sha256": "0569c239ed949f2fe16a4f5cd93a5a596cf12fed3e18c766ed59cdb1d3fd8a1b",
+			"sha256": "a3adeaf9c62313e5c34c3e2384f3d81571c8afcfcb4d8f1e0b5604a3986e72bd",
 			"status": "adapted",
 			"sources": [
 				{
@@ -618,7 +618,7 @@
 					"use": "primary"
 				}
 			],
-			"explanation": "Adapted from the pin 1ba91fc runtime script: resolves the pack tla-ts CLI and spawns process.execPath with it instead of JVM TLC via mise/TLA2TOOLS. PINNED_FLAGS, -tool parsing, XMLExporter, dump-dot and exitClass mapping stay. Test corpora and package tooling are not shipped."
+			"explanation": "Adapted from the pin 1ba91fc runtime script: resolves the pack tla-ts CLI and spawns process.execPath with it instead of JVM TLC via mise/TLA2TOOLS. PINNED_FLAGS, -tool parsing, XMLExporter, dump-dot and exitClass mapping stay. Test corpora and package tooling are not shipped. Names the pack pi-rex-pstack."
 		},
 		{
 			"path": "skills/pstack/statechart/scripts/statechart",

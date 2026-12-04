@@ -1,6 +1,6 @@
 ---
 name: poteto-help
-description: Guides users through installing pi-herdr-pstack, /setup-pstack, /poteto-mode, Matt Pocock's idea-to-ship flow, and picking the skill, playbook, flow, or principle for a task. Type /skill:poteto-help with a question.
+description: Guides users through installing pi-rex-pstack, /setup-pstack, /poteto-mode, Matt Pocock's idea-to-ship flow, and picking the skill, playbook, flow, or principle for a task. Type /skill:poteto-help with a question.
 disable-model-invocation: true
 ---
 
@@ -10,13 +10,13 @@ Answer the user's question about pstack, hand them a prompt they can send, and n
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read `../../pstack/poteto-mode/SKILL.md`, do the work under it, and mention once that `/poteto-mode on` keeps the mode on for the session.
 
-This file maps questions to the skills and files that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. Paths here are relative to this skill directory. The package groups its skills in three folders, so a path that starts with `../../pstack/`, `../../mattpocock/` or `../` (this skill's own `merged` folder) names another skill in the same package. Give the user the installed file's path. For anything else, the only public page to link is the package README at https://github.com/giuseppecrj/pi-herdr-pstack. Never build a link to a file inside that repository.
+This file maps questions to the skills and files that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. Paths here are relative to this skill directory. The package groups its skills in three folders, so a path that starts with `../../pstack/`, `../../mattpocock/` or `../` (this skill's own `merged` folder) names another skill in the same package. Give the user the installed file's path. For anything else, the only public page to link is the package README at https://github.com/duncanbeard/pi-rex-pstack. Never build a link to a file inside that repository.
 
 ## What this release ships
 
 This release ships 80 skills and all 23 poteto-mode playbooks: pstack's skills in the tables below, and the skills of Matt Pocock's idea-to-ship flow, mapped in `references/flows.md` (see **Matt Pocock's flows** below). Some workflows are scoped down for Pi. Their rows and phrases below give each limit in one line, and the hub (`../../pstack/poteto-mode/SKILL.md`) and the playbook or skill state it in full. Say the limit when it changes the answer.
 
-Pstack ships no named roles. Every delegate it launches is a bare pi-herdr-agents subagent that gets a reference prompt as its `systemPrompt`. `/skill:no-comments` launches its comment reviewer this way. A user who wants a named role installs a role pack and asks for that role by name.
+Pstack ships no named roles. Every delegate it launches is a bare pi-rex-agents subagent that gets a reference prompt as its `systemPrompt`. `/skill:no-comments` launches its comment reviewer this way. A user who wants a named role installs a role pack and asks for that role by name.
 
 ## Find out what they need
 
@@ -31,16 +31,16 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- If the user hasn't run `/setup-pstack` in this session, suggest it first. It refuses with a reason when pi-herdr-agents 3.10.0 or later is not loaded, and otherwise lists the authenticated models and the saved model and thinking of each task category before it asks anything. When the setup question below applies, ask that once instead of a separate suggestion.
+- If the user hasn't run `/setup-pstack` in this session, suggest it first. It refuses with a reason when pi-rex-agents is not loaded, and otherwise lists the authenticated models and the saved model and thinking of each task category before it asks anything. When the setup question below applies, ask that once instead of a separate suggestion.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention the gap when the question is about proving a change works, and offer the **create-verification-skill** skill, which generates one.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention the gap when the question is about a race, an invariant, or another case tests rarely hit, and offer the **create-formal-verification-skill** skill. When one exists and the code it covers changed after the commit it records as last in sync, mention **maintain-formal-verification-skill** if the question touches that code.
 
 When the answer depends on the task categories pstack uses (`coding`, `review`, `recon`, `qa`, `architecture`, `docs`) and you cannot see that they are set, ask once whether to run `/setup-pstack` now or leave the categories as they are for now. It depends when the user is new, the question is about setup or cost, or the answer would name which model a category resolves to. Ask at most once per chat. If the need is still unclear, fold this into that one multiple-choice question. Offer two choices:
 
-- Now: tell them to type `/setup-pstack`. It asks for a budget, shows every category with its models and thinking, and lets them change it before anything is saved. pi-herdr-agents writes only after they approve the exact change in its dialog. Answer their question too. This skill writes nothing.
+- Now: tell them to type `/setup-pstack`. It asks for a budget, shows every category with its models and thinking, and lets them change it before anything is saved. pi-rex-agents writes only after they approve the exact change in its dialog. Answer their question too. This skill writes nothing.
 - Later: answer their question, and add one line: Until a category is set, poteto-mode delegations that use it fail. They don't fall back to host defaults, because poteto-mode always passes `task:<category>`. That stays true until an approved write from `/setup-pstack` or `/subagents-init` sets it.
 
-You cannot tell whether those categories are unset on your own. No host tool reads them. `subagents_list` lists roles. Leave `subagents_write_task_models` unused. Leave `$PI_CODING_AGENT_DIR/herdr-agents/config.json` (default `~/.pi/agent/herdr-agents/config.json`) unread and unwritten. The subagent tool's routing text is not a check. The only reliable signal is a setup brief already in this session: the message `/setup-pstack` sent, after the line "/setup-pstack started the setup flow.". Under its "Current choices" heading, each category's line is `- <category>: <models> / <thinking>`.
+You cannot tell whether those categories are unset on your own. No host tool reads them. `subagents_list` lists roles. Leave `subagents_write_task_models` unused. Leave `$PI_CODING_AGENT_DIR/herdr-agents/config.json` (default `~/.pi/agent/herdr-agents/config.json`; pi-rex-agents keeps pi-herdr-agents' config path) unread and unwritten. The subagent tool's routing text is not a check. The only reliable signal is a setup brief already in this session: the message `/setup-pstack` sent, after the line "/setup-pstack started the setup flow.". Under its "Current choices" heading, each category's line is `- <category>: <models> / <thinking>`.
 
 - Unset, so ask when the answer depends on the categories: one of `coding`, `review`, `recon`, `qa`, `architecture`, `docs` has `null` as its models, the value before ` / `.
 - Not unset, so skip the question: none of the six has `null` as its models. If the session also shows a saved write after that brief, its saved `tasks` replace the brief's models.
@@ -48,17 +48,17 @@ You cannot tell whether those categories are unset on your own. No host tool rea
 
 ## Get set up
 
-1. Install pi-herdr-agents and pi-herdr-pstack through Pi. pi-herdr-agents is the execution host and an explicit prerequisite: pstack declares it as a peer, and a peer declaration does not activate an extension. Install pstack where pi-herdr-agents children load packages too, normally the same user settings. Both packages are experimental, and the README has the current install steps.
-2. Run `/setup-pstack`, optionally with a budget or a request, for example `/setup-pstack large` or `/setup-pstack use <provider>/<model-id> for review`. It asks for a budget (unlimited, large, medium or small, which set every category's thinking to max, xhigh, high or medium, clamped to what each model supports), shows every task category with its models and thinking and the upstream roles it drives, and lets the user change any of them. pi-herdr-agents then shows the exact change and writes it only after the user approves. Reload Pi after a saved change. Setup ends by offering once each to generate a verification skill and a formal verification skill when the project has none.
+1. Install pi-rex-agents, then pi-rex-pstack, through Pi from Git: `pi install git:github.com/duncanbeard/pi-rex-agents`, then `pi install git:github.com/duncanbeard/pi-rex-pstack`. pi-rex-agents is the execution host and an explicit prerequisite: pstack declares it as a peer, and a peer declaration does not activate an extension. pi-rex-agents replaces pi-herdr-agents under the same package name, so install one host, never both. Install pstack where pi-rex-agents children load packages too, normally the same user settings. Both packages are experimental, and the README has the current install steps.
+2. Run `/setup-pstack`, optionally with a budget or a request, for example `/setup-pstack large` or `/setup-pstack use <provider>/<model-id> for review`. It asks for a budget (unlimited, large, medium or small, which set every category's thinking to max, xhigh, high or medium, clamped to what each model supports), shows every task category with its models and thinking and the upstream roles it drives, and lets the user change any of them. pi-rex-agents then shows the exact change and writes it only after the user approves. Reload Pi after a saved change. Setup ends by offering once each to generate a verification skill and a formal verification skill when the project has none.
 3. Start a real task with `/poteto-mode <task>`, stating a goal and a check that can pass or fail.
 
 Installing adds two commands, `/poteto-mode` and `/setup-pstack`. Most skills are explicit-only: one loads when the user types `/skill:<name>`, or when poteto-mode or another skill reads it for a step. These can also load from the user's words: `setup-pstack`, and from Matt Pocock's skills `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `pr`, `prototype`, `research`, `wizard` and `writing-for-agents`. Offer to word their first prompt with them, per `references/prompting.md`.
 
-pi-herdr-agents asks the user to approve every task-model write in its own dialog, whichever command or package asks for it, and refuses one in a session without dialogs. `/subagents-init` drafts from the host's registry brief through that same dialog. Task categories are shared pi-herdr-agents preferences, so a change affects every workflow and role pack that uses them, not only pstack.
+pi-rex-agents asks the user to approve every task-model write in its own dialog, whichever command or package asks for it, and refuses one in a session without dialogs. `/subagents-init` drafts from the host's registry brief through that same dialog. Task categories are shared pi-rex-agents preferences, so a change affects every workflow and role pack that uses them, not only pstack.
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and reviews, and each delegate is one subagent. poteto-mode picks each delegate's model through a task category such as `task:coding` or `task:review`. Pointing a category at a cheaper exact model, or choosing a smaller budget, through `/setup-pstack` makes those delegates cheaper. Asking for fewer delegates spends fewer tokens. Save `/poteto-mode` for work that needs rigor.
 
-pstack in this package is built for Pi and pi-herdr-agents. Its skills use the Agent Skills format, so other tools can read them. But poteto-mode delegates through pi-herdr-agents' `subagent` tool, and the commands come from this package's extension, so those parts work only in Pi with pi-herdr-agents loaded.
+pstack in this package is built for Pi and pi-rex-agents. Its skills use the Agent Skills format, so other tools can read them. But poteto-mode delegates through pi-rex-agents' `subagent` tool, and the commands come from this package's extension, so those parts work only in Pi with pi-rex-agents loaded.
 
 ## Start a task with `/poteto-mode`
 
@@ -137,8 +137,8 @@ Close calls:
 
 Not in pstack:
 
-- pstack has no orchestrate skill. Orchestrate is a poteto-mode playbook. pi-herdr-agents ships its own orchestrate skill for bounded reviews, which is unrelated. Any other orchestrate skill in the command list comes from another package.
-- pstack keeps no model configuration, rule file or alias of its own. Models come from pi-herdr-agents.
+- pstack has no orchestrate skill. Orchestrate is a poteto-mode playbook. pi-rex-agents ships its own orchestrate skill for bounded reviews, which is unrelated. Any other orchestrate skill in the command list comes from another package.
+- pstack keeps no model configuration, rule file or alias of its own. Models come from pi-rex-agents.
 - `/skill:recall` rebuilds context across recent chats. `/skill:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 
 ## Playbooks and principles
@@ -203,7 +203,7 @@ Matt Pocock's skills chain into flows: an idea is grilled, turned into a spec an
 | `/poteto-mode <task>` did nothing | It is refused while a turn is running, and nothing is queued. Send it again when the session is idle. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. `/poteto-mode off` stops the reminders. |
 | A new model choice had no effect | A saved `/setup-pstack` change needs a Pi reload. An explicit `model` in a `subagent` call also wins over the task categories. |
-| `/setup-pstack`, `/subagents-init` or a task-model write was refused | pi-herdr-agents writes only after the user chooses to save in its dialog, and never in a session without dialogs or in a subagent. A stale revision means the config changed after setup read it; run `/setup-pstack` again. If `/setup-pstack` did not start, its message says why (no pi-herdr-agents 3.10.0 or later, no dialogs, a busy session, or a config file it cannot read). |
+| `/setup-pstack`, `/subagents-init` or a task-model write was refused | pi-rex-agents writes only after the user chooses to save in its dialog, and never in a session without dialogs or in a subagent. A stale revision means the config changed after setup read it; run `/setup-pstack` again. If `/setup-pstack` did not start, its message says why (no pi-rex-agents, no dialogs, a busy session, or a config file it cannot read). |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
 | A skill didn't load on its own | Only the skills named under Get set up load from the user's words. The others load when the user types `/skill:<name>` or when poteto-mode or another skill reads them, and poteto-mode doesn't read every skill. |
 | A skill named in a reply isn't installed | Every skill in this package ships, so the package is missing, filtered or shadowed. `/poteto-mode status` says where the `poteto-mode` skill resolves. |

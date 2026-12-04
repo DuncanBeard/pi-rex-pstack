@@ -122,7 +122,7 @@ export class IsolatedPi {
 	constructor(options: IsolatedPiOptions) {
 		this.ownsRoot = options.root === undefined;
 		this.root =
-			options.root ?? mkdtempSync(join(tmpdir(), "pi-herdr-pstack-test-"));
+			options.root ?? mkdtempSync(join(tmpdir(), "pi-rex-pstack-test-"));
 		this.agentDir = join(this.root, "agent");
 		this.sessionDir = join(this.agentDir, "sessions");
 		const home = join(this.root, "home");

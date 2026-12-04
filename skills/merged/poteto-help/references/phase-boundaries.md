@@ -4,7 +4,7 @@ A **phase** is a chunk of work inside a session: the grilling, the implementatio
 
 The **phase boundary** is the gap between two phases, and it is the only place this decision belongs. Mid-phase there is no decision to make: continue, or split the work that's left into subagents. Compacting mid-phase makes the agent lose the thread.
 
-This is Matt Pocock's tree, adapted to Pi: his `/clear` is Pi's `/new`, his `/handoff` is `/skill:handoff`, and a subagent is a pi-herdr-agents `subagent` launch.
+This is Matt Pocock's tree, adapted to Pi: his `/clear` is Pi's `/new`, his `/handoff` is `/skill:handoff`, and a subagent is a pi-rex-agents `subagent` launch.
 
 ## The five options
 

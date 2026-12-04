@@ -1,11 +1,11 @@
 {
-  "name": "pi-herdr-pstack",
+  "name": "pi-rex-pstack",
   "version": "1.1.0",
-  "description": "pstack methodology pack for pi-herdr-agents: poteto-mode, setup-pstack, the pstack skills and Matt Pocock's skills",
+  "description": "pstack methodology pack for pi-rex-agents: poteto-mode, setup-pstack, the pstack skills and Matt Pocock's skills",
   "keywords": [
     "pi-package",
     "pi",
-    "herdr",
+    "rex",
     "subagents",
     "pstack"
   ],
@@ -67,11 +67,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/giuseppecrj/pi-herdr-pstack.git"
+    "url": "git+https://github.com/duncanbeard/pi-rex-pstack.git"
   },
-  "homepage": "https://github.com/giuseppecrj/pi-herdr-pstack#readme",
+  "homepage": "https://github.com/duncanbeard/pi-rex-pstack#readme",
   "bugs": {
-    "url": "https://github.com/giuseppecrj/pi-herdr-pstack/issues"
+    "url": "https://github.com/duncanbeard/pi-rex-pstack/issues"
   },
   "publishConfig": {
     "access": "public"

@@ -119,13 +119,13 @@ describe("Wave 2 runtime scope", () => {
 			/roles:discover|registerRolePack|\.\.\/\.\.\/agents/,
 		);
 		// The host writer owns task-model approval (ADR-0002): pstack neither
-		// joins pi-herdr-agents' init events nor intercepts tool calls.
+		// joins pi-rex-agents' init events nor intercepts tool calls.
 		assert.doesNotMatch(source, /pi\.events\.(?:on|emit)\(/);
 		assert.doesNotMatch(source, /pi\.on\(\s*"tool_call"/);
 		assert.doesNotMatch(source, /registerTool\(/);
 	});
 
-	it("imports nothing private from pi-herdr-agents and writes no files itself", () => {
+	it("imports nothing private from pi-rex-agents and writes no files itself", () => {
 		assert.doesNotMatch(
 			source,
 			/pi-herdr-agents\/|maestro|pi-extension\/subagents/,
@@ -145,7 +145,7 @@ describe("Wave 2 runtime scope", () => {
 
 describe("package manifest", () => {
 	it("is a public released Pi package with host peers", () => {
-		assert.equal(manifest.name, "pi-herdr-pstack");
+		assert.equal(manifest.name, "pi-rex-pstack");
 		assert.equal(manifest.private, undefined);
 		assert.equal(manifest.version, "1.1.0");
 		assert.equal(manifest.license, "MIT");

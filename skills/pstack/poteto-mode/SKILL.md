@@ -1,12 +1,12 @@
 ---
 name: poteto-mode
-description: poteto's engineering methodology for concise, evidence-backed work. Routes each task to a playbook, reproduces before changing, keeps diffs small, delegates bounded briefs through pi-herdr-agents, verifies the real artifact and reports with evidence. Load with /skill:poteto-mode or the /poteto-mode command.
+description: poteto's engineering methodology for concise, evidence-backed work. Routes each task to a playbook, reproduces before changing, keeps diffs small, delegates bounded briefs through pi-rex-agents, verifies the real artifact and reports with evidence. Load with /skill:poteto-mode or the /poteto-mode command.
 disable-model-invocation: true
 ---
 
 # Poteto mode
 
-This skill is the single source of poteto's engineering methodology in pi-herdr-pstack. The `/poteto-mode` extension loads this file rather than maintaining a second copy. Pstack ships no named roles. Delegates get bounded briefs, not this file.
+This skill is the single source of poteto's engineering methodology in pi-rex-pstack. The `/poteto-mode` extension loads this file rather than maintaining a second copy. Pstack ships no named roles. Delegates get bounded briefs, not this file.
 
 Paths in this skill, its playbooks and its references are relative to this skill directory. A path that starts with `../` names a sibling skill in the same package.
 
@@ -112,7 +112,7 @@ Nothing in pstack blocks these commands for you. Bash is not sandboxed, and a to
 
 ## Subagents
 
-Delegate through pi-herdr-agents' `subagent` tool. `references/delegation.md` has the brief template, the reference prompts and schema-valid examples.
+Delegate through pi-rex-agents' `subagent` tool. `references/delegation.md` has the brief template, the reference prompts and schema-valid examples.
 
 - **Every delegate is a deliberate bare delegate.** Omit `agent` and pass the matching reference prompt from `references/delegation.md` as `systemPrompt`: the Implementer for code, tests or docs, and the Investigator, Reviewer or Verifier for bounded read-only work.
 - **No named roles.** Pstack ships none and depends on no optional role pack. Name an installed role only when the user asks for it by name. If that role is not discoverable, stop and report it. Never swap in a bare agent for a named role that failed. The worked example of a bare specialist is the comment-sicko delegate that `/skill:no-comments` launches with `../no-comments/references/comment-sicko.md` as its `systemPrompt`.

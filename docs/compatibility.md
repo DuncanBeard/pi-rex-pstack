@@ -1,6 +1,6 @@
 # Compatibility
 
-Status: pi-herdr-pstack `1.1.0`, on pi-herdr-agents `>=3.10.0`: pstack's skills, Matt Pocock's skills and the skills merged from both, with poteto-mode's playbooks (the README lists them).
+Status: pi-rex-pstack `1.1.0`, on pi-rex-agents: pstack's skills, Matt Pocock's skills and the skills merged from both, with poteto-mode's playbooks (the README lists them).
 
 ## Host baseline
 
@@ -17,7 +17,7 @@ depend on the newer host.
 
 | Component | Tested revision |
 | --- | --- |
-| pi-herdr-agents | `3.10.0` from npm (`cbe538e637bbf8d3ee36d70aad182da33a044d9b`) |
+| pi-rex-agents | `311e5fa982597f4b2ecb54e33c165c4755715fb9` from Git (based on pi-herdr-agents 3.12.1) |
 | pi-herdr-roles (coexistence) | `0.1.0` from npm (`fc3383daaa839228cc9f703c2d99728684acfe07`) |
 | Pi SDK and CLI | `1.0.3` |
 
@@ -31,8 +31,8 @@ coexistence without `PI_HERDR_ROLES_PACK`) reports as skipped, not passed;
 the run's exact pass and skip counts belong in the release record, not in
 this file. What the suite proves:
 
-- `/setup-pstack` runs through the real Pi 1.0.3 SDK and RPC mode against the
-  published pi-herdr-agents `3.10.0`, with a scripted provider and test-owned
+- `/setup-pstack` runs through the real Pi 1.0.3 SDK and RPC mode against
+  pi-rex-agents `311e5fa`, with a scripted provider and test-owned
   agent directories: the brief, the host's approval dialog, declines, stale
   revisions, the refusals (older host, no dialogs, subagent, malformed
   config, the removed `/setup-pstack init`) and the written config.
@@ -44,8 +44,8 @@ this file. What the suite proves:
   writes go only to the confirmed repository (under `/bin/bash`, 3.2 on
   macOS), and diagnosing-bugs' capture helper prints every value.
 
-None of this shows that a live model follows the skills, and real Herdr child
-launches and worktree lifecycle are not covered here.
+None of this shows that a live model follows the skills, and real child
+launches in Rex or Herdr and worktree lifecycle are not covered here.
 
 For 1.0.0, the same verification story applied on pi-herdr-agents `>=3.10.0`
 with Matt Pocock's skills beside pstack's. Pass and skip counts for that
@@ -54,8 +54,9 @@ release live in the release record, not here.
 For 0.5.0, `npm test` with the pinned upstream sources passed 162 tests with
 0 skipped at the test level: cursor/plugins
 `1ba91fc25c0977741dd0e267849e6234b037ed0a` (pstack 0.15.36), pi-mimir
-`f07dd981f62c9c994a5d043ede67d6c63c721454` (unchanged), and pi-herdr-agents
-`8864764e65a469f7d90f9a0deb39ec3f0b26befc` as `PI_HERDR_AGENTS_SOURCE`. The
+`f07dd981f62c9c994a5d043ede67d6c63c721454` (unchanged), and
+pi-herdr-agents `8864764e65a469f7d90f9a0deb39ec3f0b26befc` as
+`PI_HERDR_AGENTS_SOURCE`. The
 optional `statechart` skill ships and checks models with the pack `tla-ts`
 dependency (no Java). The host,
 legacy-host and roles-pack suites were unset and were not counted as passes.
@@ -63,8 +64,9 @@ legacy-host and roles-pack suites were unset and were not counted as passes.
 For 0.4.0, `npm test` with the pinned upstream sources passed 162 tests with
 0 skipped at the test level: cursor/plugins
 `190d28736eff128ec94f502a22c7fe0c4b56cd37`, pi-mimir
-`f07dd981f62c9c994a5d043ede67d6c63c721454`, and pi-herdr-agents
-`6164458896a2c2284863b935ffa94e3b340612cb` as `PI_HERDR_AGENTS_SOURCE`.
+`f07dd981f62c9c994a5d043ede67d6c63c721454`, and
+pi-herdr-agents `6164458896a2c2284863b935ffa94e3b340612cb` as
+`PI_HERDR_AGENTS_SOURCE`.
 The host, legacy-host and roles-pack suites were unset and were not counted
 as passes. The same `npm run check` without those variables (what CI runs)
 passed 153 tests with 9 skipped, 0 fail.
@@ -72,8 +74,9 @@ passed 153 tests with 9 skipped, 0 fail.
 For 0.3.2, `npm test` with the pinned upstream sources passed 162 tests with
 0 skipped at the test level: cursor/plugins
 `f713f14203cd6420cec13cd7c55c32d598dbab68`, pi-mimir
-`f07dd981f62c9c994a5d043ede67d6c63c721454`, and pi-herdr-agents
-`f79aa68c834f9739e7b8853168616073361779c8` as `PI_HERDR_AGENTS_SOURCE`.
+`f07dd981f62c9c994a5d043ede67d6c63c721454`, and
+pi-herdr-agents `f79aa68c834f9739e7b8853168616073361779c8` as
+`PI_HERDR_AGENTS_SOURCE`.
 The host, legacy-host and roles-pack suites were unset and were not counted
 as passes. The same `npm run check` without those variables (what CI runs)
 passed 153 tests with 9 skipped, 0 fail.
@@ -120,7 +123,7 @@ hosts 3.0.0 to 3.0.2 are allowed by the range but were not tested for this
 release. Run the combined checks with:
 
 ```bash
-PI_HERDR_AGENTS_HOST=/path/to/pi-herdr-agents \
+PI_REX_AGENTS_HOST=/path/to/pi-rex-agents \
 PI_HERDR_ROLES_PACK=/path/to/pi-herdr-roles \
 npm test
 ```
@@ -225,8 +228,8 @@ the contract.
 ## Child-context signal
 
 `/poteto-mode` ignores mode records owned by another Pi session when
-`PI_SUBAGENT_ID` is set, so a forked pi-herdr-agents child does not inherit the
-parent's sticky mode. The Wave 0 probe observed that pi-herdr-agents sets
+`PI_SUBAGENT_ID` is set, so a forked pi-rex-agents child does not inherit the
+parent's sticky mode. The Wave 0 probe observed that the host sets
 `PI_SUBAGENT_ID` for fresh and resumed children but not for a user-driven
 worktree handoff, and nested shells inherit it. It is a context hint, not a
 security boundary; the host owns documenting that signal. Repository tests emulate fork
@@ -244,14 +247,15 @@ was retired. The finding remains a host/Pi observation for any role pack that de
 
 ## Not covered by this package's tests
 
-Real Herdr child launches, child-scope resource visibility, worktree lifecycle,
+Real child launches in Rex or Herdr, child-scope resource visibility, worktree lifecycle,
 the interactive TUI dialog itself, TUI `/new` and quit during a dialog, and
 live-model behavior. These belong to the parent-owned sequential integration
 suite or later approved evaluations. This package's RPC and SDK checks answer
 the host's approval `select` dialog with scripted choices. The writer's own
 lifecycle (timeout, cancellation, shutdown or session replacement while an
-approval is pending, and concurrent calls) is covered by pi-herdr-agents' tests
-(`test/maestro/task-model-approval.test.ts` at `cbe538e`), not by this package.
+approval is pending, and concurrent calls) is covered by the host's tests
+(`test/maestro/task-model-approval.test.ts` at pi-herdr-agents `cbe538e`), not
+by this package.
 
 Whether a live model follows the Wave 4 fan-out, seat-picking, babysit,
 shipping, autopilot, orchestrate and `make-bot-ui` prose was not evaluated; no

@@ -142,7 +142,7 @@ function writeFromBrief(
 
 const HOSTED = { packages: [HOST_ROOT], config: BASE_TEXT };
 
-describe("/setup-pstack on the real pi-herdr-agents host", () => {
+describe("/setup-pstack on the real pi-rex-agents host", () => {
 	it("briefs the skill with the models, their thinking levels, the current choices and the revision, and nothing else from the file", async () => {
 		await withPi(HOSTED, async (pi) => {
 			assert.equal(pi.session.getActiveToolNames().includes(WRITER), false);
@@ -468,12 +468,12 @@ describe("/setup-pstack refuses to start where the host cannot ask for approval"
 		[
 			"no host",
 			{ config: BASE_TEXT },
-			/subagents_write_task_models is not loaded\. Install pi-herdr-agents 3\.10\.0 or later/,
+			/subagents_write_task_models is not loaded\. Install pi-rex-agents; subagent sessions have no writer/,
 		],
 		[
 			"an older host writer",
 			{ config: BASE_TEXT, extensions: [oldWriter] },
-			/older than 3\.10\.0: its writer takes no thinking and asks for no approval/,
+			/the loaded host is older than pi-herdr-agents 3\.10\.0: its writer takes no thinking and asks for no approval; install pi-rex-agents/,
 		],
 		[
 			"a subagent session",
@@ -575,9 +575,9 @@ describe("/setup-pstack init, removed in 1.0.0", () => {
 					`/setup-pstack did not start: ${INIT_REMOVED}. Nothing was written.`,
 				]);
 				for (const pointer of [
-					"`/setup-pstack init` was removed in pi-herdr-pstack 1.0.0",
+					"`/setup-pstack init` was removed in 1.0.0",
 					"`pstack_apply_task_models`",
-					"`/subagents-init` (3.10.0 or later)",
+					"pi-rex-agents' `/subagents-init`",
 					"`/setup-pstack [budget]`",
 				])
 					assert.ok(INIT_REMOVED.includes(pointer), pointer);

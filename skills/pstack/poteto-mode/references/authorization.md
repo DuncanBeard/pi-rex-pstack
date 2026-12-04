@@ -29,7 +29,7 @@ Explicit means the user asked for this specific action, a repository instruction
 - Merging, landing, arming auto-merge, tagging, releasing, publishing or deploying.
 - Deleting data, branches, worktrees, simulators or session history, including removal of managed worktrees.
 - Sending messages to people through chat, email, comments or customer channels.
-- Installing packages outside the project, changing the user's Pi settings, credentials, model preferences or installed extensions, or writing shared pi-herdr-agents configuration.
+- Installing packages outside the project, changing the user's Pi settings, credentials, model preferences or installed extensions, or writing shared pi-rex-agents configuration.
 - Anything else irreversible or security-sensitive that the task did not name.
 
 ## Asking well

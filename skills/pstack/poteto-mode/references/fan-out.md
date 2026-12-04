@@ -2,7 +2,7 @@
 
 The shared protocol for any skill or playbook step that launches more than one child, or that waits on something outside this session. Skills and playbooks cite this file instead of restating it. Paths here are relative to the poteto-mode skill directory. `references/delegation.md` covers a single child: who to launch, the brief, models and the reference prompts. This file covers many children at once.
 
-Pstack uses only the public pi-herdr-agents surface:
+Pstack uses only the public pi-rex-agents surface:
 
 - **Launch.** A bare `subagent` call with `name`, `task`, `systemPrompt`, `model`, `thinking` (omitted on a `task:<category>` with configured thinking, per `references/delegation.md`), `tools`, `cwd`, `fork: false` and an optional `worktree`. Never `agent`, and never `persistent`.
 - **Results.** Delivered automatically as a new turn, including the child's `Session:` path.
