@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
+import { packedFiles } from "./helpers/pack.ts";
 import { PACK_ROOT } from "./helpers/rpc.ts";
 
 type ProvenanceEntry = {
@@ -163,12 +164,6 @@ describe("package manifest", () => {
 	});
 
 	it("packs the extension, skills and notices without roles, plans or development files", () => {
-		const [pack] = JSON.parse(
-			execFileSync("npm", ["pack", "--dry-run", "--json"], {
-				cwd: PACK_ROOT,
-				encoding: "utf8",
-			}),
-		) as Array<{ files: Array<{ path: string }> }>;
 		const skills = execFileSync("git", ["ls-files", "skills"], {
 			cwd: PACK_ROOT,
 			encoding: "utf8",
@@ -203,17 +198,11 @@ describe("package manifest", () => {
 			"pi-extension/pstack/setup.ts",
 			...skills,
 		].toSorted();
-		assert.deepEqual(pack.files.map(({ path }) => path).toSorted(), expected);
+		assert.deepEqual(packedFiles().toSorted(), expected);
 	});
 
 	it("keeps the npm pack lean: no test corpora, jars, node_modules or caches", () => {
-		const [pack] = JSON.parse(
-			execFileSync("npm", ["pack", "--dry-run", "--json"], {
-				cwd: PACK_ROOT,
-				encoding: "utf8",
-			}),
-		) as Array<{ files: Array<{ path: string }> }>;
-		const paths = pack.files.map(({ path }) => path);
+		const paths = packedFiles();
 		// Pre-statechart 0.4.0 packed 128 files. 0.5.0 adds optional statechart
 		// runtime (~29) plus three leaves; v2 (#32-#37) adds Matt Pocock's skills,
 		// 204 files after #37 batch B. The test above pins the exact list against
