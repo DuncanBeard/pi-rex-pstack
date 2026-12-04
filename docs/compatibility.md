@@ -198,8 +198,8 @@ on 1.1.0. The peer range remains `^1.0.3`; other Pi versions are untested.
 
 pi-herdr-agents `c2177dff835da44937e614e8a03d0405d442e848` (exported read-only
 copy) on Pi 1.0.3, through an opt-in legacy-host suite that this fork removed
-(no pi-rex-agents commit predates extraction). Wave 1 observed the first table
-while pstack still shipped `poteto`:
+(the legacy-host suite is outside this fork's supported baseline). Wave 1
+observed the first table while pstack still shipped `poteto`:
 
 | Host configuration | Observed result |
 | --- | --- |

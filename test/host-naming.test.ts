@@ -54,13 +54,15 @@ const ALLOWED: Allowed[] = [
 	{
 		files: [README, COMPATIBILITY, SETUP],
 		pattern:
-			/older than pi-herdr-agents 3\.10\.0|based on pi-herdr-agents 3\.12\.1/,
-		reason: "rule 4: the older-host refusal and pi-rex-agents' base release",
+			/older than pi-herdr-agents 3\.10\.0|pi-herdr-agents 3\.10\.0 or later|based on pi-herdr-agents 3\.12\.1/,
+		reason:
+			"rule 4: the older-host refusal, the hosts whose writer takes thinking, and pi-rex-agents' base release",
 	},
 	{
 		files: [README],
-		pattern: /^pi remove npm:pi-herdr-(?:agents|pstack)$/,
-		reason: "rule 5: the upgrade removes the packages pi-rex-* replace",
+		pattern:
+			/^pi remove npm:pi-herdr-(?:agents|pstack)$|^## Switching from pi-herdr-pstack$|saved under pi-herdr-pstack|^- Coming from pi-herdr-pstack 0\.6\.0:/,
+		reason: "rule 5: switching from the packages pi-rex-* replace",
 	},
 	{
 		files: [README, COMPATIBILITY],

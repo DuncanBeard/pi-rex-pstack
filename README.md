@@ -15,16 +15,18 @@ pi install git:github.com/duncanbeard/pi-rex-agents
 pi install git:github.com/duncanbeard/pi-rex-pstack
 ```
 
+When the Git repository is not reachable, install the pack from a local checkout instead: `pi install /path/to/pi-rex-pstack`.
+
 pi-rex-agents replaces pi-herdr-agents under the same package name, so install one host, never both. Install the pack wherever pi-rex-agents children load packages too (normally the same user settings). Requires Node.js `>=22.19.0` (Pi `1.0.3`'s own floor), Pi `^1.0.3` and a role-free host; see [compatibility](docs/compatibility.md) for the tested revisions.
 
 ## Known limits
 
 - In a Rex terminal, pi-rex-agents refuses a `subagent` call with `worktree`. poteto-mode then runs writers that can share your checkout one at a time and skips steps that need isolated parallel writers; start Pi inside Herdr for parallel worktree writers. In Rex, `worktree_list` still lists managed worktrees but shows `workspace: none`, so it cannot show whether a child still uses one, and `worktree_remove` is unverified there; leave managed removals to a Pi session started inside Herdr. See **Worktrees in Rex** in section 5 of `skills/pstack/poteto-mode/references/fan-out.md`. Other skills that give a child a `worktree`, such as `implement-spec`'s implementers, meet the same refusal.
-- pi-rex-agents opens children with the `rex` CLI, so `rex` must be on `PATH`. The macOS Rex app does not put it there; link it yourself, for example `ln -s "$REX_BIN_DIR/rex" ~/.local/bin/rex`, with `~/.local/bin` on your `PATH`.
+- pi-rex-agents opens children with the `rex` CLI, so `rex` must be on `PATH`. The macOS Rex app does not put it there, but it sets `REX_BIN_DIR` in its terminals. From a Rex terminal, run `mkdir -p ~/.local/bin && ln -s "$REX_BIN_DIR/rex" ~/.local/bin/rex`, and keep `~/.local/bin` on your `PATH`.
 
-## Upgrading from 0.6.0
+## Switching from pi-herdr-pstack
 
-1.0.0 removes 0.6.0's setup init flow and needs a newer host. Replace the host with pi-rex-agents in the same step as this pack, host first, then reload Pi:
+Remove the old host and pack, install both pi-rex packages from Git, host first, then run `/reload`:
 
 ```bash
 pi remove npm:pi-herdr-agents
@@ -33,9 +35,8 @@ pi install git:github.com/duncanbeard/pi-rex-agents
 pi install git:github.com/duncanbeard/pi-rex-pstack
 ```
 
-- `/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-rex-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]` (for example `/setup-pstack medium`) to choose a budget and each category's models. `/setup-pstack init ...` now refuses and points here. pi-rex-agents' own dialog approves every task-model write.
-- On a host older than pi-herdr-agents 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes: 0.6.0's writer gate is gone, so the older host's own writer and `/subagents-init` write without pstack's approval step.
-- Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`). Their names are unchanged, so `/skill:<name>` works as before; update only a path you wrote to a skill file.
+- `/poteto-mode` state saved under pi-herdr-pstack does not carry over: turn the mode on again with `/poteto-mode`.
+- Coming from pi-herdr-pstack 0.6.0: `/setup-pstack init` and the `pstack_apply_task_models` tool are removed, and so is 0.6.0's writer gate. Use pi-rex-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]` (for example `/setup-pstack medium`) to choose a budget and each category's models; pi-rex-agents' own dialog approves every task-model write. `/setup-pstack init ...` now refuses and points here. Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`) under unchanged names, so update only a path you wrote to a skill file.
 
 ## Quick start
 
@@ -75,7 +76,7 @@ Setup follows upstream Cursor pstack's steps on pi-rex-agents' shared task prefe
 3. Calls pi-rex-agents' `subagents_write_task_models` once with the models, the thinking and the brief's revision. The host shows the exact change in its own dialog (default No) and writes only after you choose to save; a stale revision, a decline or a timeout writes nothing.
 4. Offers once each to generate a verification skill and a formal verification skill if the project has none.
 
-The command makes the host writer callable for this flow; the host retires it again after a successful write. It does not start without pi-rex-agents, in a session without dialogs, in a subagent, while a turn runs, or with a config file it cannot read. Reload Pi after a saved change.
+The command makes the host writer callable for this flow; the host retires it again after a successful write. It does not start without a host writer that takes per-category thinking (pi-rex-agents, or pi-herdr-agents 3.10.0 or later), in a session without dialogs, in a subagent, while a turn runs, or with a config file it cannot read. Reload Pi after a saved change.
 
 `/subagents-init` is pi-rex-agents' own drafting command and goes through the same host dialog; pstack no longer takes part in it.
 

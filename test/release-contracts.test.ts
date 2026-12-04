@@ -158,26 +158,26 @@ describe("README and poteto-help list the model-invocable skills (C2)", () => {
 	});
 });
 
-describe("upgrading from 0.6.0 (C1)", () => {
+describe("switching from pi-herdr-pstack (C1)", () => {
 	const readme = flat("README.md");
 	const section = readme.slice(
-		readme.indexOf("## Upgrading from 0.6.0"),
+		readme.indexOf("## Switching from pi-herdr-pstack"),
 		readme.indexOf("## Quick start"),
 	);
 
 	it("README has the section before Quick start", () => {
-		assert.ok(readme.indexOf("## Upgrading from 0.6.0") > 0);
+		assert.ok(readme.indexOf("## Switching from pi-herdr-pstack") > 0);
 		assert.ok(section.length > 0);
 	});
 
-	it("covers the host upgrade, the removed commands, older hosts and moved skills", () => {
+	it("covers the package switch, mode state, the removed commands and moved skills", () => {
 		for (const phrase of [
-			"Replace the host with pi-rex-agents in the same step as this pack, host first, then reload Pi",
+			"install both pi-rex packages from Git, host first, then run `/reload`",
 			"pi remove npm:pi-herdr-agents pi remove npm:pi-herdr-pstack pi install git:github.com/duncanbeard/pi-rex-agents pi install git:github.com/duncanbeard/pi-rex-pstack",
-			"`/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-rex-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]`",
+			"`/poteto-mode` state saved under pi-herdr-pstack does not carry over: turn the mode on again",
+			"Coming from pi-herdr-pstack 0.6.0: `/setup-pstack init` and the `pstack_apply_task_models` tool are removed, and so is 0.6.0's writer gate. Use pi-rex-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]`",
 			"`/setup-pstack init ...` now refuses and points here.",
-			"On a host older than pi-herdr-agents 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes",
-			"Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`). Their names are unchanged",
+			"Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`) under unchanged names",
 		])
 			assert.ok(section.includes(phrase), phrase);
 	});

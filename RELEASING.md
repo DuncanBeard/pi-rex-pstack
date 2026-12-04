@@ -12,10 +12,11 @@ one-file how/why collapse (pack how/why stay on the frozen mimir primary).
 The `1.0.0` release is a major version. The `pi-herdr-agents` peer is
 `>=3.10.0`; `/setup-pstack` saves through the host's own approval dialog;
 `/setup-pstack init` and `pstack_apply_task_models` are removed; and Matt
-Pocock's skills ship beside pstack's, in folders by upstream (see the README's
-"Upgrading from 0.6.0"). The 1.0.0 version commit put hand-written notes above
-the generated commit list in `CHANGELOG.md`; `auto-changelog` regenerates the
-whole file, so a later regeneration must keep them.
+Pocock's skills ship beside pstack's, in folders by upstream (the README's
+switching section covers the upgrade from 0.6.0). The 1.0.0 version commit
+put hand-written notes above the generated commit list in `CHANGELOG.md`;
+`auto-changelog` regenerates the whole file, so a later regeneration must keep
+them.
 
 The `0.6.0` release made `statechart` check models with the pack's `tla-ts`
 dependency instead of Java.
