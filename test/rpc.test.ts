@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
 import {
-	configuredHostRoot,
 	HOST_ROOT,
 	IsolatedPi,
 	PACK_ROOT,
@@ -21,10 +20,6 @@ const GENERIC_ROLES = [
 	"worker",
 ];
 const RETIRED_COMMANDS = ["iterate", "btw", "btw-close"];
-const LEGACY_CONFIG = JSON.stringify({
-	status: { enabled: true },
-	roles: { bundled: false },
-});
 
 type CommandInfo = { name: string; path: string };
 
@@ -235,7 +230,6 @@ mattpocockSkills(
 );
 
 const hostRoot = HOST_ROOT;
-const legacyHostRoot = configuredHostRoot("PI_HERDR_AGENTS_LEGACY_HOST");
 const rolesPack = process.env.PI_HERDR_ROLES_PACK
 	? resolve(process.env.PI_HERDR_ROLES_PACK)
 	: undefined;
@@ -262,8 +256,8 @@ function assertNoCommandCollisions(listed: CommandInfo[]) {
 	);
 }
 
-// Role-free expectations always apply to PI_HERDR_AGENTS_HOST; a legacy host
-// must fail here rather than loosen them. Legacy characterization is opt-in below.
+// Role-free expectations always apply to PI_REX_AGENTS_HOST; a host that
+// bundles roles must fail here rather than loosen them.
 describe("installed pack with a real role-free pi-herdr-agents host", () => {
 	it("lists no roles, since pstack contributes none, with no collisions or retired commands", async () => {
 		const pi = new IsolatedPi({ packages: [PACK_ROOT, hostRoot] });
@@ -402,45 +396,6 @@ describe("installed pack with a real role-free pi-herdr-agents host", () => {
 					},
 				],
 			);
-		} finally {
-			await pi.close();
-		}
-	});
-});
-
-// Explicit opt-in only: never inferred from a host's directory layout.
-describe("legacy bundled host characterization", {
-	skip:
-		legacyHostRoot === undefined &&
-		"set PI_HERDR_AGENTS_LEGACY_HOST=<pre-extraction host root> to characterize legacy hosts",
-}, () => {
-	it("keeps the host's own bundled roles; pstack adds no role or collision diagnostic", async () => {
-		const pi = new IsolatedPi({ packages: [PACK_ROOT, legacyHostRoot ?? ""] });
-		try {
-			const listing = await listedRoles(pi);
-			assert.deepEqual(
-				roleLines(listing),
-				[...GENERIC_ROLES, "poteto"]
-					.toSorted()
-					.map((role) => `${role} (package)`),
-				listing,
-			);
-			assert.doesNotMatch(listing, /^!/m, "no role diagnostics expected");
-			assert.doesNotMatch(listing, /pi-herdr-pstack/);
-		} finally {
-			await pi.close();
-		}
-	});
-
-	it("with roles.bundled:false, lists no roles because pstack contributes none", async () => {
-		const pi = new IsolatedPi({
-			packages: [PACK_ROOT, legacyHostRoot ?? ""],
-			herdrAgentsConfig: LEGACY_CONFIG,
-		});
-		try {
-			const listing = await listedRoles(pi);
-			assert.deepEqual(roleLines(listing), [], listing);
-			assert.doesNotMatch(listing, /^!/m);
 		} finally {
 			await pi.close();
 		}

@@ -68,8 +68,8 @@ describe("Wave 1 moved files", () => {
 	});
 
 	const source =
-		process.env.PI_HERDR_AGENTS_SOURCE ??
-		resolve(PACK_ROOT, "..", "pi-herdr-agents");
+		process.env.PI_REX_AGENTS_SOURCE ??
+		resolve(PACK_ROOT, "..", "pi-rex-agents");
 	const hasSource =
 		existsSync(join(source, ".git")) &&
 		spawnSync("git", [
@@ -82,7 +82,7 @@ describe("Wave 1 moved files", () => {
 	it("reproduces each recorded source hash from the source commit", {
 		skip:
 			!hasSource &&
-			"set PI_HERDR_AGENTS_SOURCE to a pi-herdr-agents Git checkout containing the source commit",
+			"set PI_REX_AGENTS_SOURCE to a pi-rex-agents Git checkout containing the source commit",
 	}, () => {
 		for (const entry of provenance.files) {
 			const blob = execFileSync("git", [

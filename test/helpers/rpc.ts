@@ -62,7 +62,7 @@ export const BUILTIN_EXTENSIONS = [
 	"-builtin:tool-search",
 ];
 const INHERITED_ENV =
-	/^(HERDR_|PI_SUBAGENT_|PI_DENY_TOOLS|PI_SESSION_|PI_MODEL|PI_PROVIDER|PI_REASONING|PI_CODING_AGENT_DIR)/;
+	/^(HERDR_|REX_|PI_SUBAGENT_|PI_DENY_TOOLS|PI_SESSION_|PI_MODEL|PI_PROVIDER|PI_REASONING|PI_CODING_AGENT_DIR)/;
 
 /** A JSON object emitted by Pi on stdout in RPC mode. */
 export type RpcRecord = { [key: string]: RpcValue };
@@ -338,7 +338,7 @@ export function readRequestLog(path: string): RequestLogEntry[] {
 
 /** Optional package root named by an environment variable, e.g. a roles pack. */
 export function configuredHostRoot(
-	variable = "PI_HERDR_AGENTS_HOST",
+	variable = "PI_REX_AGENTS_HOST",
 ): string | undefined {
 	const root = process.env[variable];
 	if (!root) return undefined;
@@ -348,13 +348,13 @@ export function configuredHostRoot(
 }
 
 /**
- * The real pi-herdr-agents host for combined-host checks: PI_HERDR_AGENTS_HOST
- * when set, else the pinned `pi-herdr-agents` devDependency (the published
- * 3.10.0 that ships category thinking and the writer's approval dialog).
+ * The real pi-rex-agents host for combined-host checks: PI_REX_AGENTS_HOST
+ * when set, else the pinned `pi-herdr-agents` devDependency, which installs
+ * pi-rex-agents under the package name it keeps.
  */
 export const HOST_ROOT =
 	configuredHostRoot() ?? join(PACK_ROOT, "node_modules", "pi-herdr-agents");
 if (!existsSync(join(HOST_ROOT, "package.json")))
 	throw new Error(
-		`no pi-herdr-agents host at ${HOST_ROOT}; run npm ci or set PI_HERDR_AGENTS_HOST`,
+		`no pi-rex-agents host at ${HOST_ROOT}; run npm ci or set PI_REX_AGENTS_HOST`,
 	);

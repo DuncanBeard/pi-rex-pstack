@@ -52,9 +52,11 @@ category thinking and the writer's approval dialog),
 `"@earendil-works/pi-ai": "^1.0.3"` and
 `"@earendil-works/pi-coding-agent": "^1.0.3"`. The repository
 `.npmrc` keeps `legacy-peer-deps=true`, so `npm install` and `npm ci` here never
-auto-install peers. Host checks run against the exact published host pinned as
-the `pi-herdr-agents` devDependency (`3.10.0`), or a checkout selected through
-`PI_HERDR_AGENTS_HOST`; the pinned Pi dev dependency supplies the runtime. `.npmrc` is not packed, so it does not affect consumers. Pi users
+auto-install peers. Host checks run against pi-rex-agents pinned by commit
+(`311e5fa`) as the `pi-herdr-agents` devDependency, or a checkout selected
+through `PI_REX_AGENTS_HOST`; the pinned Pi dev dependency supplies the
+runtime. That devDependency is a Git dependency, which npm 12 refuses by
+default, so `.npmrc` also sets `allow-git=root`. `.npmrc` is not packed, so it does not affect consumers. Pi users
 still install and enable pi-herdr-agents themselves; a peer declaration does not
 activate an extension.
 
@@ -68,7 +70,7 @@ npm run check        # typecheck, lint, format:check, unit/contract tests
 npm pack --dry-run
 ```
 
-The setup, RPC setup and combined-host checks run against the `pi-herdr-agents` devDependency. The optional checks skip when their variables are unset and no sibling pi-herdr-agents checkout exists: roles coexistence (`PI_HERDR_ROLES_PACK`), legacy characterization (`PI_HERDR_AGENTS_LEGACY_HOST`), W1 file provenance and schema pins (`PI_HERDR_AGENTS_SOURCE`), and the upstream skill source-hash reproduction and scope inventory (`PSTACK_MIMIR_SOURCE`, `PSTACK_CURSOR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE`). A run without them proves only the self-contained checks. Run the full set before a release (see [Development](README.md#development)).
+The setup, RPC setup and combined-host checks run against the `pi-herdr-agents` devDependency. The optional checks skip when their variables are unset and no sibling pi-rex-agents checkout exists: roles coexistence (`PI_HERDR_ROLES_PACK`), W1 file provenance and schema pins (`PI_REX_AGENTS_SOURCE`), and the upstream skill source-hash reproduction and scope inventory (`PSTACK_MIMIR_SOURCE`, `PSTACK_CURSOR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE`). A run without them proves only the self-contained checks. Run the full set before a release (see [Development](README.md#development)).
 
 ## Package contents
 

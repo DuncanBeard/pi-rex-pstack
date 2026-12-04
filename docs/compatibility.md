@@ -9,9 +9,9 @@ The compatibility baseline is the published **pi-herdr-agents `3.10.0`**
 per-category thinking (`models.tasksThinking`) and the approval dialog in its
 task-model writer, both of which `/setup-pstack` relies on. The package
 declares `"pi-herdr-agents": ">=3.10.0"`, `"@earendil-works/pi-ai": "^1.0.3"`
-and `"@earendil-works/pi-coding-agent": "^1.0.3"`. The tests run against that
-exact published host, pinned as the `pi-herdr-agents` devDependency, unless
-`PI_HERDR_AGENTS_HOST` selects another checkout. An older host leaves
+and `"@earendil-works/pi-coding-agent": "^1.0.3"`. The tests run against
+pi-rex-agents `311e5fa`, pinned by commit as the `pi-herdr-agents`
+devDependency, unless `PI_REX_AGENTS_HOST` selects another checkout. An older host leaves
 `/setup-pstack` refusing to start; poteto-mode and the other skills do not
 depend on the newer host.
 
@@ -24,7 +24,7 @@ depend on the newer host.
 For 1.1.0, the release commit must pass `npm run check` (typecheck, lint,
 format and the test suite) with every upstream checkout set
 (`PSTACK_CURSOR_SOURCE`, `PSTACK_MIMIR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE`)
-and `PI_HERDR_AGENTS_SOURCE`, so the skill source hashes, the per-upstream
+and `PI_REX_AGENTS_SOURCE`, so the skill source hashes, the per-upstream
 scope pins and the host file and schema pins are checked against their
 pinned commits. A check whose variable is unset (for example roles
 coexistence without `PI_HERDR_ROLES_PACK`) reports as skipped, not passed;
@@ -173,8 +173,9 @@ on 1.1.0. The peer range remains `^1.0.3`; other Pi versions are untested.
 ## Observed behavior with a host that still bundles roles
 
 pi-herdr-agents `c2177dff835da44937e614e8a03d0405d442e848` (exported read-only
-copy) on Pi 1.0.3, opt-in through `PI_HERDR_AGENTS_LEGACY_HOST`. Wave 1 observed
-the first table while pstack still shipped `poteto`:
+copy) on Pi 1.0.3, through an opt-in legacy-host suite that this fork removed
+(no pi-rex-agents commit predates extraction). Wave 1 observed the first table
+while pstack still shipped `poteto`:
 
 | Host configuration | Observed result |
 | --- | --- |

@@ -62,7 +62,7 @@
     "auto-changelog": "^2.6.0",
     "marked": "18.0.11",
     "oxlint": "^1.80.0",
-    "pi-herdr-agents": "3.10.0",
+    "pi-herdr-agents": "github:duncanbeard/pi-rex-agents#311e5fa982597f4b2ecb54e33c165c4755715fb9",
     "typescript": "5.9.3"
   },
   "repository": {

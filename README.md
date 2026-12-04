@@ -133,10 +133,9 @@ The following variables configure additional checks or override test defaults. C
 
 | Variable | Effect |
 | --- | --- |
-| `PI_HERDR_AGENTS_HOST` | Host package root for the setup, RPC and combined-host checks. Defaults to the `pi-herdr-agents` devDependency (3.10.0). |
-| `PI_HERDR_AGENTS_LEGACY_HOST` | Pre-extraction host root for separate legacy bundled-role characterization. |
+| `PI_REX_AGENTS_HOST` | Host package root for the setup, RPC and combined-host checks. Defaults to the `pi-herdr-agents` devDependency, pi-rex-agents `311e5fa`. |
 | `PI_HERDR_ROLES_PACK` | Also installs pi-herdr-roles to check coexistence. |
-| `PI_HERDR_AGENTS_SOURCE` | pi-herdr-agents Git checkout for file provenance and schema pins. Defaults to a sibling `../pi-herdr-agents` containing the source commit. |
+| `PI_REX_AGENTS_SOURCE` | pi-rex-agents Git checkout for file provenance and schema pins. Defaults to a sibling `../pi-rex-agents` containing the source commit. |
 | `PSTACK_MIMIR_SOURCE`, `PSTACK_CURSOR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE` | Upstream checkouts (mattpocock/skills for `skills/mattpocock/`) for skill source-hash reproduction and the upstream scope inventory. Each checkout must hold the pinned blobs (a full clone); the scope checks do not fetch lazily. Each upstream pin in `test/fixtures/upstream-scope.json` reads its checkout from `PSTACK_<UPSTREAM>_SOURCE`. |
 | `PI_BIN` | Alternative Pi executable for RPC tests. |
 

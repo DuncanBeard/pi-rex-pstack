@@ -235,10 +235,11 @@ const COMMENT_SICKO_DESCRIBERS = [
 	"skills/pstack/poteto-mode/references/delegation.md",
 ];
 
-// Pinned from pi-herdr-agents 7d35371 `SubagentParams`; parity is checked
-// against that commit when a host checkout is available. The schema body and
-// task categories are byte-identical to the W2 pin e262c584.
-const HOST_HERDR_COMMIT = "7d35371f5d7d0df3edd208a1d5c9a187767d563b";
+// Pinned from host commit 7d35371 `SubagentParams` (pi-herdr-agents, an
+// ancestor of pi-rex-agents); parity is checked against that commit when a
+// host checkout is available. The schema body and task categories are
+// byte-identical to the W2 pin e262c584.
+const HOST_SCHEMA_COMMIT = "7d35371f5d7d0df3edd208a1d5c9a187767d563b";
 type ParamKind = "string" | "boolean" | "thinking" | "worktree";
 const HOST_SUBAGENT_SCHEMA: Record<
 	string,
@@ -1160,7 +1161,7 @@ describe("delegation contract", () => {
 			assert.deepEqual(
 				schemaProblems(call),
 				[],
-				`${path}: ${String(call.name)} is invalid at host ${HOST_HERDR_COMMIT}`,
+				`${path}: ${String(call.name)} is invalid at host ${HOST_SCHEMA_COMMIT}`,
 			);
 			for (const key of Object.keys(call))
 				assert.ok(EXAMPLE_PARAMS.has(key), `${path}: ${key}`);
@@ -1478,8 +1479,8 @@ describe("delegation contract", () => {
 	});
 
 	const hostSource =
-		process.env.PI_HERDR_AGENTS_SOURCE ??
-		resolve(PACK_ROOT, "..", "pi-herdr-agents");
+		process.env.PI_REX_AGENTS_SOURCE ??
+		resolve(PACK_ROOT, "..", "pi-rex-agents");
 	const hasHost =
 		existsSync(join(hostSource, ".git")) &&
 		spawnSync("git", [
@@ -1487,19 +1488,19 @@ describe("delegation contract", () => {
 			hostSource,
 			"cat-file",
 			"-e",
-			`${HOST_HERDR_COMMIT}^{commit}`,
+			`${HOST_SCHEMA_COMMIT}^{commit}`,
 		]).status === 0;
 	it("pins the subagent schema and task categories of the tested host", {
 		skip:
 			!hasHost &&
-			`set PI_HERDR_AGENTS_SOURCE to a pi-herdr-agents checkout containing ${HOST_HERDR_COMMIT}`,
+			`set PI_REX_AGENTS_SOURCE to a pi-rex-agents checkout containing ${HOST_SCHEMA_COMMIT}`,
 	}, () => {
 		const show = (path: string) =>
 			execFileSync("git", [
 				"-C",
 				hostSource,
 				"show",
-				`${HOST_HERDR_COMMIT}:${path}`,
+				`${HOST_SCHEMA_COMMIT}:${path}`,
 			]).toString("utf8");
 		const index = show("pi-extension/subagents/index.ts");
 		const params =
@@ -1562,13 +1563,13 @@ describe("delegation contract", () => {
 	it("pins host trimming of model refs before the auth check", {
 		skip:
 			!hasHost &&
-			`set PI_HERDR_AGENTS_SOURCE to a pi-herdr-agents checkout containing ${HOST_HERDR_COMMIT}`,
+			`set PI_REX_AGENTS_SOURCE to a pi-rex-agents checkout containing ${HOST_SCHEMA_COMMIT}`,
 	}, () => {
 		const routing = execFileSync("git", [
 			"-C",
 			hostSource,
 			"show",
-			`${HOST_HERDR_COMMIT}:maestro/core/routing.ts`,
+			`${HOST_SCHEMA_COMMIT}:maestro/core/routing.ts`,
 		]).toString("utf8");
 		const parsed = /export function parseExactModelRef\([\s\S]*?\n\}/.exec(
 			routing,
