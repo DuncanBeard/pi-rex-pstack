@@ -10,6 +10,7 @@ Pstack uses only the public pi-rex-agents surface:
 - **Control.** `subagent_cancel` and `subagent_interrupt` from the parent, and `caller_ping` from a child.
 - **Tools.** A child launched without a `tools` key sees the MCP tools configured for Pi. A child given a `tools` list sees none. Omit `tools` for a child that needs an MCP server, as the why investigators do.
 - **Worktrees.** Retained after the child finishes, listed with `worktree_list` and removed only with `worktree_remove`.
+- **Worktrees in Rex.** In a Rex terminal, pi-rex-agents refuses `worktree` launches, `worktree_list` and `worktree_remove`, because it does not yet support managed worktrees in Rex. Until it does, run writers one at a time in the parent's checkout and keep the parallel step in the checklist as `skip: managed worktrees are refused in Rex`, or start Pi inside Herdr for parallel worktree writers. Never hand-make worktrees for writers to stand in for managed ones.
 - **Session files.** `$PI_SESSION_FILE` in bash, and the per-cwd session directory rule in `playbooks/session-pickup.md`.
 
 There is no scheduler, timer, durable ledger, remote worker, parallel task array or child-side wait. A bare child exits once its turn settles, so it cannot wait for children of its own. Its result reaches you before any grandchild it launched finishes, and that grandchild's result reaches no one. Children are leaves because of how the host works, not only by preference.

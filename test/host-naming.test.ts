@@ -51,7 +51,7 @@ const ALLOWED: Allowed[] = [
 	{
 		file: "*",
 		pattern:
-			/inside the Herdr multiplexer, it runs them in Herdr|in Rex or Herdr/,
+			/inside the Herdr multiplexer, it runs them in Herdr|in Rex or Herdr|start Pi inside Herdr for parallel worktree writers/,
 		reason: "rule 6: Herdr the terminal multiplexer, beside Rex",
 	},
 	{

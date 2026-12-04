@@ -217,7 +217,7 @@
 		},
 		{
 			"path": "skills/pstack/poteto-mode/playbooks/worktree-cleanup.md",
-			"sha256": "31ba92f0069e047b4cc145fbff094a679dec79ee8bff9d4e85d6e07f28602772",
+			"sha256": "a0a3f9c2ce7754a3ac82ff12fbabd97c50e40025657588f099f2ebc0dc4e04db",
 			"status": "adapted",
 			"sources": [
 				{
@@ -233,7 +233,7 @@
 					"use": "context"
 				}
 			],
-			"explanation": "Adapted from the pinned pi-mimir playbook: faithful core with platform steps conditional. The excluded worktree-audit.sh becomes worktree_list for managed worktrees plus git worktree list --porcelain and stated per-path checks, with session lookups limited to this working directory per playbooks/session-pickup.md. Cursor-style pinned chats and the sidebar become asking the user, whose answer wins over any bucket. Every removal (worktree_remove, git worktree remove, rm -rf of a surviving directory, branches, simulators, caches) needs explicit per-path or named-set authorization under references/authorization.md, replacing 'clean and merged and not-in-use proceeds'. Simulator steps run only on macOS with xcrun present and per-item authorization; other platforms report them skipped. Principle names are bolded full names. Pin move to bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7: ported tip deltas (Pi-adapted). Names the host pi-rex-agents."
+			"explanation": "Adapted from the pinned pi-mimir playbook: faithful core with platform steps conditional. The excluded worktree-audit.sh becomes worktree_list for managed worktrees plus git worktree list --porcelain and stated per-path checks, with session lookups limited to this working directory per playbooks/session-pickup.md. Cursor-style pinned chats and the sidebar become asking the user, whose answer wins over any bucket. Every removal (worktree_remove, git worktree remove, rm -rf of a surviving directory, branches, simulators, caches) needs explicit per-path or named-set authorization under references/authorization.md, replacing 'clean and merged and not-in-use proceeds'. Simulator steps run only on macOS with xcrun present and per-item authorization; other platforms report them skipped. Principle names are bolded full names. Pin move to bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7: ported tip deltas (Pi-adapted). Names the host pi-rex-agents. States Rex's managed-worktree refusal."
 		},
 		{
 			"path": "skills/pstack/poteto-mode/scripts/check-plan.mjs",
