@@ -137,7 +137,7 @@ Close calls:
 
 Not in pstack:
 
-- pstack has no orchestrate skill. Orchestrate is a poteto-mode playbook. pi-rex-agents ships its own orchestrate skill for bounded reviews, which is unrelated. Any other orchestrate skill in the command list comes from another package.
+- pstack has no orchestrate skill. Orchestrate is a poteto-mode playbook. Any orchestrate skill in the command list comes from another package.
 - pstack keeps no model configuration, rule file or alias of its own. Models come from pi-rex-agents.
 - `/skill:recall` rebuilds context across recent chats. `/skill:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 
