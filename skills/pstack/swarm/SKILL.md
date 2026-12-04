@@ -44,7 +44,7 @@ When a writer must start from another committed revision, set `base` in its `wor
 }
 ```
 
-A writing worker takes the Implementer prompt, `task:coding` and a `worktree` instead. An exploring worker takes the Investigator prompt and `task:recon`.
+A writing worker takes the Implementer prompt, `task:coding` and a `worktree` instead (in Rex, see section 5 of `../poteto-mode/references/fan-out.md`). An exploring worker takes the Investigator prompt and `task:recon`.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, the claims to verify listed one per item before any result, and what to report. The parent writes the claims, and together they cover the slice's share of the done predicate from Phase A step 1, so one trivial claim such as "the file exists" cannot stand for the slice. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first. The Verifier prompt in `../poteto-mode/references/delegation.md` reports pass, fail or inconclusive for each claim. A listed claim with no result counts as inconclusive. Map the claims onto one overall status, in this order. A proved fail always means `ISSUES`, even when other checks could not run, and inconclusive claims stay inconclusive. Otherwise `PASS` requires at least one listed claim and a pass for every listed claim. Otherwise the status is `BLOCKED`, with the reason stated: zero listed claims, an inconclusive claim, or a worker that cannot run any check.
 

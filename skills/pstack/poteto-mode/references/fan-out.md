@@ -10,7 +10,7 @@ Pstack uses only the public pi-rex-agents surface:
 - **Control.** `subagent_cancel` and `subagent_interrupt` from the parent, and `caller_ping` from a child.
 - **Tools.** A child launched without a `tools` key sees the MCP tools configured for Pi. A child given a `tools` list sees none. Omit `tools` for a child that needs an MCP server, as the why investigators do.
 - **Worktrees.** Retained after the child finishes, listed with `worktree_list` and removed only with `worktree_remove`.
-- **Worktrees in Rex.** In a Rex terminal, pi-rex-agents refuses `worktree` launches, `worktree_list` and `worktree_remove`, because it does not yet support managed worktrees in Rex. Until it does, run writers one at a time in the parent's checkout and keep the parallel step in the checklist as `skip: managed worktrees are refused in Rex`, or start Pi inside Herdr for parallel worktree writers. Never hand-make worktrees for writers to stand in for managed ones.
+- **Worktrees in Rex.** See section 5.
 - **Session files.** `$PI_SESSION_FILE` in bash, and the per-cwd session directory rule in `playbooks/session-pickup.md`.
 
 There is no scheduler, timer, durable ledger, remote worker, parallel task array or child-side wait. A bare child exits once its turn settles, so it cannot wait for children of its own. Its result reaches you before any grandchild it launched finishes, and that grandchild's result reaches no one. Children are leaves because of how the host works, not only by preference.
@@ -44,6 +44,7 @@ There is no scheduler, timer, durable ledger, remote worker, parallel task array
 ## 5. Writers
 
 - Each code candidate and each parallel writer gets its own `worktree` branch, based on committed HEAD. Uncommitted parent changes are not copied, so commit what the children need first.
+- **Worktrees in Rex.** In a Rex terminal, pi-rex-agents refuses `worktree` launches, because it does not yet support managed worktrees in Rex. This overrides every skill and playbook that gives writers worktrees: swarm, arena, architect, interrogate, and the autopilot and orchestrate playbooks. Never launch parallel writers without worktrees in one checkout, even though the refusal message suggests launching without `worktree`: they write over each other. Writers that can share the parent's checkout run one at a time. A step whose point is isolated parallel writers or candidates, such as arena and architect runners, interrogate adversaries, swarm writers, and autopilot and orchestrate owners, is blocked. Keep it in the checklist as `skip: managed worktrees are refused in Rex`, and offer to continue in a Pi session started inside Herdr. Do not hand-make worktrees as a substitute. `worktree_list` still lists managed worktrees from disk, but in Rex it shows `workspace: none`, so treat their ownership and liveness as unverified, and leave managed removals to a Pi session started inside Herdr.
 - A worktree result is a retained handoff, not an accepted change. Inspect the diff against the reported base and rerun the checks before integrating it.
 - Removing a worktree or branch falls under `references/authorization.md`.
 
